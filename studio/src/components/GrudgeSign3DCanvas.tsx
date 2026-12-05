@@ -6,6 +6,7 @@ import { EPD_HEIGHT, EPD_WIDTH, renderCardToCanvas } from '../protocol/bitmapCod
 
 export type CameraPreset = 'iso' | 'front' | 'side' | 'rear';
 export type MountMode = 'desk' | 'door';
+export type HardwareVariant = 'radar' | 'battery';
 
 interface Props {
   lang: Lang;
@@ -15,6 +16,7 @@ interface Props {
   simApproachActive: boolean;
   cameraPreset: CameraPreset;
   mountMode: MountMode;
+  hardwareVariant: HardwareVariant;
   xrayMode: boolean;
   explodedMode: boolean;
   onToggleFlip: () => void;
@@ -63,6 +65,7 @@ export const GrudgeSign3DCanvas: React.FC<Props> = ({
   simApproachActive,
   cameraPreset,
   mountMode,
+  hardwareVariant,
   xrayMode,
   explodedMode,
   onToggleFlip,
@@ -82,6 +85,7 @@ export const GrudgeSign3DCanvas: React.FC<Props> = ({
     triggerDistanceCm,
     simApproachActive,
     mountMode,
+    hardwareVariant,
     xrayMode,
     explodedMode,
     hiddenCleanPulse: status.hiddenCleanPulse,
@@ -95,6 +99,7 @@ export const GrudgeSign3DCanvas: React.FC<Props> = ({
     triggerDistanceCm,
     simApproachActive,
     mountMode,
+    hardwareVariant,
     xrayMode,
     explodedMode,
     hiddenCleanPulse: status.hiddenCleanPulse,
@@ -345,6 +350,73 @@ export const GrudgeSign3DCanvas: React.FC<Props> = ({
     const cavityTray = addShellBox(housingGroup, -3.52, 0.2, 1.85, 5.95, 3.64, 1.95, housingDarkCavityMat);
     cavityTray.castShadow = false;
 
+    // ---------------------------------------------------------------------
+    // 1B. Battery Edition Dual-Bay Shell (126 x 57 x 29.5 mm)
+    // ---------------------------------------------------------------------
+    const housingBatteryGroup = new THREE.Group();
+    const batteryXrayEdges = new THREE.Group();
+    housingBatteryGroup.add(batteryXrayEdges);
+    deviceRoot.add(housingBatteryGroup);
+
+    const addBattBox = (
+      x0: number,
+      y0: number,
+      z0: number,
+      x1: number,
+      y1: number,
+      z1: number,
+      mat: THREE.Material = housingMat,
+      edgeMat: THREE.Material = xrayEdgeMat
+    ) => {
+      const boxGeo = regG(new THREE.BoxGeometry(x1 - x0, y1 - y0, z1 - z0));
+      const mesh = new THREE.Mesh(boxGeo, mat);
+      mesh.position.set((x0 + x1) / 2, (y0 + y1) / 2, (z0 + z1) / 2);
+      mesh.castShadow = true;
+      mesh.receiveShadow = true;
+      housingBatteryGroup.add(mesh);
+      if (mat === housingMat) {
+        housingShellMeshes.push(mesh);
+        const edge = new THREE.LineSegments(regG(new THREE.EdgesGeometry(boxGeo)), edgeMat);
+        edge.position.copy(mesh.position);
+        batteryXrayEdges.add(edge);
+      }
+      return mesh;
+    };
+
+    // Center & Right Ear outer shell (Z in [0.0, 2.95])
+    addBattBox(-3.72, 0.0, 0.0, 5.74, 0.2, 2.95);
+    addBattBox(-3.72, 3.64, 0.0, 5.74, 3.84, 2.95);
+    addBattBox(-3.72, 0.2, 2.73, 6.02, 3.64, 2.95);
+    addBattBox(5.74, 0.0, 0.0, 6.3, 0.2, 2.95);
+    addBattBox(5.74, 3.64, 0.0, 6.3, 4.9, 2.95);
+    addBattBox(6.02, 0.2, 0.0, 6.3, 3.64, 2.2);
+    addBattBox(6.02, 0.2, 2.8, 6.3, 3.64, 2.95);
+    // Left Grip outer shell (Z in [0.0, 2.95])
+    addBattBox(-6.3, 0.0, 0.0, -3.72, 0.24, 2.95);
+    addBattBox(-6.3, 5.48, 0.0, -3.72, 5.7, 2.95);
+    addBattBox(-6.3, 1.98, 0.0, -3.72, 2.22, 2.95);
+    addBattBox(-6.3, 0.24, 0.85, -6.1, 4.35, 2.95);
+    addBattBox(-6.1, 0.24, 2.73, -3.72, 2.0, 2.95);
+    addBattBox(-6.1, 2.22, 2.79, -3.72, 5.48, 2.95);
+    addBattBox(-3.84, 2.22, 0.0, -3.72, 5.48, 2.95);
+
+    // Integral 1.5 mm Anti-Puncture Partition Wall (Z in [1.15, 1.30]) highlighted in emerald in X-Ray!
+    const partMat = regM(
+      new THREE.MeshStandardMaterial({
+        color: '#10B981',
+        transparent: true,
+        opacity: 0.32,
+        roughness: 0.4,
+        depthWrite: false,
+      })
+    );
+    const partWall = new THREE.Mesh(regG(new THREE.BoxGeometry(9.6, 3.44, 0.15)), partMat);
+    partWall.position.set(1.1, 1.92, 1.225);
+    housingBatteryGroup.add(partWall);
+
+    const battCavityTray = addBattBox(-3.52, 0.2, 2.63, 5.95, 3.64, 2.73, housingDarkCavityMat);
+    battCavityTray.castShadow = false;
+
     // Stainless M3x14 Right Hinge Bolt Head on Right Ear
     const steelMat = regM(new THREE.MeshStandardMaterial({ color: '#C8CDD6', roughness: 0.28, metalness: 0.88 }));
     const hingeBolt = new THREE.Mesh(regG(new THREE.CylinderGeometry(0.27, 0.27, 0.32, 20)), steelMat);
@@ -429,6 +501,80 @@ export const GrudgeSign3DCanvas: React.FC<Props> = ({
     buzzer.rotation.x = Math.PI / 2;
     buzzer.position.set(-2.1, 2.65, 0.52);
     electronicsGroup.add(buzzer);
+
+    // ---------------------------------------------------------------------
+    // 2B. Battery Edition Internal Multi-Body Electronics (AM312 + 103450 LiPo + TP4056 + SX1308 + Magnets)
+    // ---------------------------------------------------------------------
+    const batteryElectronicsGroup = new THREE.Group();
+    deviceRoot.add(batteryElectronicsGroup);
+
+    const pouchMat = regM(new THREE.MeshStandardMaterial({ color: '#D2D8E2', roughness: 0.28, metalness: 0.85 }));
+    const kaptonMat = regM(new THREE.MeshStandardMaterial({ color: '#D98622', roughness: 0.35, metalness: 0.25 }));
+    const domeMat = regM(new THREE.MeshStandardMaterial({ color: '#F7F7F5', roughness: 0.32 }));
+
+    // Front Logic Bay (Z in [1.30, 2.73])
+    addShellBox(batteryElectronicsGroup, -0.9, 0.73, 2.2, 6.0, 3.27, 2.36, pcbBlack);
+    addShellBox(batteryElectronicsGroup, -0.2, 1.15, 2.36, 1.6, 2.85, 2.66, rfCanMat);
+    addShellBox(batteryElectronicsGroup, 5.23, 0.95, 2.36, 6.0, 1.85, 2.68, rfCanMat);
+    addShellBox(batteryElectronicsGroup, 5.23, 2.15, 2.36, 6.0, 3.05, 2.68, rfCanMat);
+    addShellBox(batteryElectronicsGroup, -0.1, 0.78, 1.45, 5.4, 0.94, 2.2, copperMat);
+    addShellBox(batteryElectronicsGroup, -0.1, 3.06, 1.45, 5.4, 3.22, 2.2, copperMat);
+
+    // AM312 PIR Sensor (-4.96, 1.1, 2.1) with protruding white Fresnel Dome
+    addShellBox(batteryElectronicsGroup, -5.58, 0.48, 2.1, -4.34, 1.72, 2.22, pcbGreen);
+    const pirNeck = new THREE.Mesh(regG(new THREE.CylinderGeometry(0.47, 0.47, 0.32, 24)), rfCanMat);
+    pirNeck.rotation.x = Math.PI / 2;
+    pirNeck.position.set(-4.96, 1.1, 2.38);
+    batteryElectronicsGroup.add(pirNeck);
+    const pirDome = new THREE.Mesh(regG(new THREE.CylinderGeometry(0.5, 0.5, 0.55, 24)), domeMat);
+    pirDome.rotation.x = Math.PI / 2;
+    pirDome.position.set(-4.96, 1.1, 2.8);
+    batteryElectronicsGroup.add(pirDome);
+    const pirCap = new THREE.Mesh(regG(new THREE.SphereGeometry(0.48, 20, 14, 0, Math.PI * 2, 0, Math.PI / 2)), domeMat);
+    pirCap.rotation.x = Math.PI / 2;
+    pirCap.position.set(-4.96, 1.1, 3.05);
+    batteryElectronicsGroup.add(pirCap);
+
+    // MG90S Servo (Z=2.15)
+    addShellBox(batteryElectronicsGroup, -6.05, 2.75, 1.54, -3.8, 5.03, 2.76, servoBlue);
+    addShellBox(batteryElectronicsGroup, -4.55, 2.265, 1.54, -4.3, 5.515, 2.76, servoBlue);
+    const bTurret = new THREE.Mesh(regG(new THREE.CylinderGeometry(0.59, 0.59, 0.18, 24)), servoBlue);
+    bTurret.rotation.z = Math.PI / 2;
+    bTurret.position.set(-3.75, 4.45, 2.15);
+    batteryElectronicsGroup.add(bTurret);
+    const bSpline = new THREE.Mesh(regG(new THREE.CylinderGeometry(0.245, 0.245, 0.42, 20)), copperMat);
+    bSpline.rotation.z = Math.PI / 2;
+    bSpline.position.set(-3.5, 4.45, 2.15);
+    batteryElectronicsGroup.add(bSpline);
+
+    // Cap + MOSFET front bay
+    const bCap = new THREE.Mesh(regG(new THREE.CylinderGeometry(0.5, 0.5, 1.65, 20)), servoBlue);
+    bCap.rotation.z = Math.PI / 2;
+    bCap.position.set(-2.32, 0.95, 2.05);
+    batteryElectronicsGroup.add(bCap);
+    addShellBox(batteryElectronicsGroup, -3.0, 1.95, 2.15, -1.2, 3.35, 2.31, pcbGreen);
+
+    // Rear Power Bay (Z in [0.0, 1.15]): 103450 LiPo + Kapton BMS + TP4056 + SX1308 + SS12D00 + Buzzer
+    addShellBox(batteryElectronicsGroup, 0.0, 0.22, 0.1, 4.9, 3.62, 1.06, pouchMat);
+    addShellBox(batteryElectronicsGroup, -0.1, 0.3, 0.2, 0.0, 3.54, 0.9, kaptonMat);
+    addShellBox(batteryElectronicsGroup, -6.05, 1.9, 0.3, -3.45, 3.6, 0.42, pcbBlue); // TP4056 PCB
+    addShellBox(batteryElectronicsGroup, -6.32, 2.3, 0.42, -5.3, 3.2, 0.74, rfCanMat); // TP4056 USB-C port
+    addShellBox(batteryElectronicsGroup, -3.1, 0.25, 0.2, -0.3, 1.95, 0.32, pcbGreen); // SX1308 PCB
+    addShellBox(batteryElectronicsGroup, -2.6, 0.6, 0.32, -1.6, 1.6, 0.8, housingDarkCavityMat); // SX1308 inductor
+    addShellBox(batteryElectronicsGroup, -6.05, 4.27, 0.46, -5.61, 5.13, 0.84, rfCanMat); // SS12D00 body
+    addShellBox(batteryElectronicsGroup, -6.45, 4.54, 0.51, -6.05, 4.86, 0.79, pcbBlack); // SS12D00 slide knob
+    const bBuzzer = new THREE.Mesh(regG(new THREE.CylinderGeometry(0.6, 0.6, 0.95, 22)), pcbBlack);
+    bBuzzer.rotation.x = Math.PI / 2;
+    bBuzzer.position.set(-1.7, 2.85, 0.52);
+    batteryElectronicsGroup.add(bBuzzer);
+
+    // 4x N35 Hidden Magnetic Door-Slam Latch Discs (2 in housing skin Z=2.73..2.88 + 2 in plaque)
+    for (const mx of [-1.39, 3.41]) {
+      const mDisc = new THREE.Mesh(regG(new THREE.CylinderGeometry(0.25, 0.25, 0.15, 20)), rfCanMat);
+      mDisc.rotation.x = Math.PI / 2;
+      mDisc.position.set(mx, 1.05, 2.8);
+      batteryElectronicsGroup.add(mDisc);
+    }
 
     // ---------------------------------------------------------------------
     // 3. 03_Flip_Plaque Wing (Hinged at (PLAQUE_X=1.01, HINGE_Y=4.45, HINGE_Z=1.35))
@@ -693,6 +839,21 @@ export const GrudgeSign3DCanvas: React.FC<Props> = ({
       lastTime = now;
       const st = stateRef.current;
 
+      // 0) Hardware Edition Swap (USB Radar V2 vs Wireless Battery V2)
+      const isBatt = st.hardwareVariant === 'battery';
+      housingGroup.visible = !isBatt;
+      electronicsGroup.visible = !isBatt;
+      housingBatteryGroup.visible = isBatt;
+      batteryElectronicsGroup.visible = isBatt;
+      partWall.visible = isBatt && st.xrayMode;
+
+      const hingeZ = isBatt ? 2.15 : 1.35;
+      plaquePivot.position.z = hingeZ;
+      hingeBolt.position.z = hingeZ;
+      btnStateMesh.position.z = isBatt ? 1.65 : 0.85;
+      btnActionMesh.position.z = isBatt ? 1.65 : 0.85;
+      radarGroup.position.z = isBatt ? 3.08 : 2.2;
+
       // 1) Camera smooth preset transition
       if (cameraLerpRef.current.active) {
         camera.position.lerp(cameraLerpRef.current.pos, 0.12);
@@ -736,7 +897,9 @@ export const GrudgeSign3DCanvas: React.FC<Props> = ({
         sm.castShadow = !st.xrayMode;
       }
       xrayEdgeGroup.visible = st.xrayMode;
+      batteryXrayEdges.visible = st.xrayMode;
       cavityTray.visible = !st.xrayMode;
+      battCavityTray.visible = !st.xrayMode;
 
       // 5) Exploded View Smooth Slide (keep door slab safely behind exploded mount!)
       const targetExp = st.explodedMode ? 1.0 : 0.0;

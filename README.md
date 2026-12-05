@@ -50,6 +50,7 @@ Compared to V1 (`152 × 83 × 30 mm`), **V2 Pocket-Monolith** shrinks the chassi
 
 - **Radar Under Left Grip (Zero Chin Bloat)**: `HLK-LD2410C` moves into the lower-left grip (`X = -60.6..-38.6 mm`) behind a `1.2 mm` PLA RF window—100% laterally offset from the closed `0°` E-Ink wing (`X = -36.7..+56.9 mm`) so 24 GHz waves remain completely unobstructed.
 - **Universal Dovetail Mount**: Slide onto the compact `64 × 42 mm` matte-graphite `04_Desk_Stand` or swap in seconds to `05_Door_Hook_Mount` (3M VHB + keyhole slots + lanyard eyelet).
+- **Wireless Door-Battery Edition (`hardware/solidworks_battery/`)**: Want zero cables on a door for **~60–220 days** per charge? Build the `AM312 PIR + 103450 2000mAh LiPo` edition (`126 × 57 × 29.5 mm`, integral `1.5 mm` anti-puncture partition, `~53 µA` deep sleep, `4× Ø5×1.5 mm` hidden N35 door-slam magnets) — **[Full Battery Guide & CAD](docs/door-battery-mod.md)**.
 - **Full Native SolidWorks + Neutral Exports (`hardware/solidworks/`)**: Includes 18 `.SLDPRT` parts, 4 `.SLDASM` assemblies, AP214 `.STEP` ([GrudgeSign_V2_Full_Assembly.step](hardware/solidworks/exports/GrudgeSign_V2_Full_Assembly.step)), 5 watertight `.STL` files (`84,912 mm³` total), and reproducible COM automation scripts.
 
 ---
@@ -119,9 +120,10 @@ grudge-sign/
 ├── studio/             # Vite + React + TS WebSerial Studio & 3D Virtual Flip Simulator
 ├── tools/cli/          # Python grudge-cli companion & Pillow 296x128 renderer
 ├── hardware/
-│   ├── solidworks/     # SolidWorks 2022 multi-body .SLDPRT/.SLDASM, AP214 .STEP, STLs & COM scripts
-│   ├── cad/            # Parametric build123d CAD sources, validated STEP & watertight STLs
-│   └── wiring/         # Diagram generator script
+│   ├── solidworks/         # SolidWorks 2022 USB Radar V2 Pocket-Monolith CAD, STEP, STLs & renders
+│   ├── solidworks_battery/ # SolidWorks 2022 Wireless Battery Edition CAD (103450 + AM312 + magnets)
+│   ├── cad/                # Parametric build123d CAD sources, validated STEP & watertight STLs
+│   └── wiring/             # SVG schematic generator script
 └── docs/               # Protocol spec, BOM & wiring, battery mod, architecture & assets
 ```
 

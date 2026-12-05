@@ -24,6 +24,8 @@ constexpr int RADAR_OUT = 16;
 
 // Optional Door-Battery Mod: AM312 PIR on RTC-capable GPIO4 (ext0 wakeup)
 constexpr int PIR_DATA  = 4;
+// Battery voltage divider (2x 220kOhm to VBAT, 100nF bypass) on ADC1_CH0
+constexpr int VBAT_ADC  = 1;
 
 // 180-deg Servo PWM + Anti-Brownout N/P-MOSFET high-side power switch gate
 // SERVO_PWR_EN defaults LOW at boot (floating/pulled down) until servo moves

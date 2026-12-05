@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 680" width="1120" height="680">
+  <rect width="1120" height="680" rx="18" fill="#FAF8F4" stroke="#D6D3CD" stroke-width="1.5"/>
+  <text x="36" y="42" font-family="Inter, Noto Sans SC, sans-serif" font-size="22" font-weight="800" fill="#171717">GrudgeSign V2 Wireless Battery Edition — Dual-Rail Ultra-Low-Iq Schematic (~53 µA Deep Sleep)</text>
+  <text x="36" y="66" font-family="JetBrains Mono, monospace" font-size="12.5" fill="#525252">103450 2000mAh LiPo + TP4056 + HT7333-A (4µA 3.3V Logic) + Gated SX1308 5V 2A Servo Boost + AM312 PIR (ext0 GPIO4)</text>
+
+  <!-- Left Top: 103450 LiPo + TP4056 + SS12D00 -->
+  <rect x="36" y="96" width="280" height="170" rx="12" fill="#FEF3C7" stroke="#D97706" stroke-width="1.8"/>
+  <text x="176" y="122" text-anchor="middle" font-family="Inter, sans-serif" font-size="14" font-weight="800" fill="#92400E">103450 LiPo (3.7V 2000mAh)</text>
+  <text x="54" y="148" font-family="JetBrains Mono, monospace" font-size="11.5" fill="#18181B">• 50 × 34 × 9.6 mm (Rear Bay)</text>
+  <text x="54" y="170" font-family="JetBrains Mono, monospace" font-size="11.5" fill="#18181B">• Protected via TP4056 USB-C</text>
+  <text x="54" y="192" font-family="JetBrains Mono, monospace" font-size="11.5" fill="#18181B">• SS12D00 Master Switch (VBAT)</text>
+  <text x="54" y="214" font-family="JetBrains Mono, monospace" font-size="11.5" fill="#18181B">• Protected by 1.5mm partition</text>
+  <text x="54" y="242" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" fill="#B45309">Cutoff &lt; 3.35V in firmware ADC</text>
+
+  <!-- Left Mid: Dual Rail Converters -->
+  <rect x="36" y="288" width="280" height="175" rx="12" fill="#ECFDF5" stroke="#059669" stroke-width="1.8"/>
+  <text x="176" y="314" text-anchor="middle" font-family="Inter, sans-serif" font-size="14" font-weight="800" fill="#065F46">Dual-Rail Power Tree</text>
+  <text x="54" y="340" font-family="JetBrains Mono, monospace" font-size="11.5" fill="#065F46">[Always-On 3.3V Logic Rail]</text>
+  <text x="54" y="362" font-family="JetBrains Mono, monospace" font-size="11.5" fill="#18181B">HT7333-A LDO (Iq = 4 µA)</text>
+  <text x="54" y="382" font-family="JetBrains Mono, monospace" font-size="11.5" fill="#18181B">VBAT -&gt; 3V3 pin (bypass AMS1117)</text>
+  <text x="54" y="412" font-family="JetBrains Mono, monospace" font-size="11.5" fill="#DC2626">[Gated 5V Servo Rail]</text>
+  <text x="54" y="434" font-family="JetBrains Mono, monospace" font-size="11.5" fill="#18181B">SX1308 5V 2A + 1000µF Cap</text>
+  <text x="54" y="454" font-family="JetBrains Mono, monospace" font-size="11.5" fill="#18181B">Gated via IO14 EN / AO3400</text>
+
+  <!-- Left Bottom: VBAT Divider & AM312 PIR -->
+  <rect x="36" y="485" width="280" height="162" rx="12" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.8"/>
+  <text x="176" y="511" text-anchor="middle" font-family="Inter, sans-serif" font-size="14" font-weight="800" fill="#1E40AF">AM312 PIR + VBAT ADC Sense</text>
+  <text x="54" y="538" font-family="JetBrains Mono, monospace" font-size="11.5" fill="#18181B">AM312 VCC  -&gt; 3V3 (15 µA)</text>
+  <text x="54" y="560" font-family="JetBrains Mono, monospace" font-size="11.5" fill="#18181B">AM312 OUT  -&gt; IO4 (ext0 wake)</text>
+  <text x="54" y="592" font-family="JetBrains Mono, monospace" font-size="11.5" fill="#18181B">VBAT - 220k -+- 220k - GND</text>
+  <text x="54" y="614" font-family="JetBrains Mono, monospace" font-size="11.5" fill="#18181B">             +- 100nF -&gt; IO1</text>
+  <text x="54" y="636" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" fill="#1D4ED8">~180ms wake to servo flip</text>
+
+  <!-- Center MCU -->
+  <rect x="410" y="96" width="300" height="551" rx="14" fill="#171717" stroke="#FF4D2E" stroke-width="2.2"/>
+  <text x="560" y="130" text-anchor="middle" font-family="Inter, sans-serif" font-size="17" font-weight="800" fill="#F4F1EA">ESP32-S3-DevKitC-1</text>
+  <text x="560" y="152" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" fill="#A1A1AA">esp32s3_pir_battery · ~34 µA Sleep</text>
+
+  <g font-family="JetBrains Mono, monospace" font-size="11.5">
+    <rect x="428" y="176" width="122" height="26" rx="5" fill="#065F46"/><text x="489" y="193" text-anchor="middle" fill="#6EE7B7">3V3 &lt;- HT7333</text>
+    <rect x="428" y="212" width="122" height="26" rx="5" fill="#27272A"/><text x="489" y="229" text-anchor="middle" fill="#E4E4E7">GND Common</text>
+    <rect x="428" y="346" width="122" height="26" rx="5" fill="#1E3A8A"/><text x="489" y="363" text-anchor="middle" fill="#93C5FD">IO4  (PIR ext0)</text>
+    <rect x="428" y="382" width="122" height="26" rx="5" fill="#1E3A8A"/><text x="489" y="399" text-anchor="middle" fill="#93C5FD">IO1  (VBAT ADC)</text>
+    <rect x="428" y="544" width="122" height="26" rx="5" fill="#7F1D1D"/><text x="489" y="561" text-anchor="middle" fill="#FCA5A5">IO14 (PWR_EN)</text>
+    <rect x="428" y="580" width="122" height="26" rx="5" fill="#7F1D1D"/><text x="489" y="597" text-anchor="middle" fill="#FCA5A5">IO15 (PWM 50Hz)</text>
+
+    <rect x="570" y="176" width="122" height="26" rx="5" fill="#27272A"/><text x="631" y="193" text-anchor="middle" fill="#E4E4E7">IO11 EPD MOSI</text>
+    <rect x="570" y="208" width="122" height="26" rx="5" fill="#27272A"/><text x="631" y="225" text-anchor="middle" fill="#E4E4E7">IO12 EPD SCK</text>
+    <rect x="570" y="240" width="122" height="26" rx="5" fill="#27272A"/><text x="631" y="257" text-anchor="middle" fill="#E4E4E7">IO10 EPD CS</text>
+    <rect x="570" y="272" width="122" height="26" rx="5" fill="#27272A"/><text x="631" y="289" text-anchor="middle" fill="#E4E4E7">IO9  EPD DC</text>
+    <rect x="570" y="304" width="122" height="26" rx="5" fill="#27272A"/><text x="631" y="321" text-anchor="middle" fill="#E4E4E7">IO8  EPD RST</text>
+    <rect x="570" y="336" width="122" height="26" rx="5" fill="#27272A"/><text x="631" y="353" text-anchor="middle" fill="#E4E4E7">IO7  EPD BUSY</text>
+    <rect x="570" y="400" width="122" height="26" rx="5" fill="#3F3F46"/><text x="631" y="417" text-anchor="middle" fill="#FAFAFA">IO5  SW1 State</text>
+    <rect x="570" y="432" width="122" height="26" rx="5" fill="#3F3F46"/><text x="631" y="449" text-anchor="middle" fill="#FAFAFA">IO6  SW2 Forgive</text>
+    <rect x="570" y="496" width="122" height="26" rx="5" fill="#14532D"/><text x="631" y="513" text-anchor="middle" fill="#86EFAC">IO13 Piezo PWM</text>
+  </g>
+
+  <!-- Connecting lines Left -> Center -->
+  <line x1="316" y1="188" x2="428" y2="188" stroke="#059669" stroke-width="2.5"/>
+  <line x1="316" y1="360" x2="428" y2="360" stroke="#2563EB" stroke-width="2.2"/>
+  <line x1="316" y1="556" x2="428" y2="395" stroke="#2563EB" stroke-width="2.2"/>
+  <line x1="316" y1="434" x2="428" y2="557" stroke="#DC2626" stroke-width="2.2"/>
+
+  <!-- Right Side Peripherals -->
+  <rect x="805" y="96" width="275" height="265" rx="12" fill="#FFFFFF" stroke="#171717" stroke-width="1.8"/>
+  <text x="942" y="122" text-anchor="middle" font-family="Inter, sans-serif" font-size="14" font-weight="800" fill="#171717">2.9" E-Ink Display V2</text>
+  <text x="822" y="150" font-family="JetBrains Mono, monospace" font-size="11.5" fill="#18181B">• VCC -&gt; 3V3 (0 µA sleep)</text>
+  <text x="822" y="176" font-family="JetBrains Mono, monospace" font-size="11.5" fill="#18181B">• DIN/CLK/CS/DC/RST/BUSY</text>
+  <text x="822" y="202" font-family="JetBrains Mono, monospace" font-size="11.5" fill="#18181B">• Hidden anti-ghost flash</text>
+  <text x="822" y="228" font-family="JetBrains Mono, monospace" font-size="11.5" fill="#059669">• Retained when powered off</text>
+  <text x="822" y="268" font-family="JetBrains Mono, monospace" font-size="11.5" fill="#18181B">Door-Slam Magnet Latch:</text>
+  <text x="822" y="290" font-family="JetBrains Mono, monospace" font-size="11" fill="#525252">2× Ø5×1.5mm N35 in plaque +</text>
+  <text x="822" y="310" font-family="JetBrains Mono, monospace" font-size="11" fill="#525252">2× Ø5×1.5mm in housing skin</text>
+
+  <rect x="805" y="384" width="275" height="120" rx="12" fill="#F4F4F5" stroke="#52525B" stroke-width="1.8"/>
+  <text x="942" y="410" text-anchor="middle" font-family="Inter, sans-serif" font-size="14" font-weight="800" fill="#18181B">Side Buttons &amp; Piezo</text>
+  <text x="822" y="438" font-family="JetBrains Mono, monospace" font-size="11.5" fill="#18181B">SW1 (-X) -&gt; IO5 | SW2 -&gt; IO6</text>
+  <text x="822" y="464" font-family="JetBrains Mono, monospace" font-size="11.5" fill="#18181B">12mm Buzzer -&gt; IO13 / GND</text>
+  <text x="822" y="488" font-family="JetBrains Mono, monospace" font-size="11" fill="#525252">Rear acoustic vent slots</text>
+
+  <rect x="805" y="526" width="275" height="121" rx="12" fill="#FFF1F2" stroke="#DC2626" stroke-width="1.8"/>
+  <text x="942" y="552" text-anchor="middle" font-family="Inter, sans-serif" font-size="14" font-weight="800" fill="#991B1B">MG90S Metal-Gear Servo</text>
+  <text x="822" y="580" font-family="JetBrains Mono, monospace" font-size="11.5" fill="#18181B">VCC+ &lt;- SX1308 5V + 1000µF</text>
+  <text x="822" y="604" font-family="JetBrains Mono, monospace" font-size="11.5" fill="#18181B">GND  &lt;- AO3400 MOSFET Drain</text>
+  <text x="822" y="628" font-family="JetBrains Mono, monospace" font-size="11" fill="#991B1B">Held LOW via gpio_hold_en()</text>
+
+  <!-- Right connecting lines -->
+  <line x1="710" y1="220" x2="805" y2="220" stroke="#171717" stroke-width="2.2"/>
+  <line x1="710" y1="425" x2="805" y2="440" stroke="#52525B" stroke-width="2.2"/>
+  <line x1="710" y1="585" x2="805" y2="585" stroke="#DC2626" stroke-width="2.4"/>
+</svg>

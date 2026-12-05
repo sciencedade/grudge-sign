@@ -17,6 +17,8 @@ build/
 # CAD Viewer hidden sidecar topology/GLB/status artifacts (keep .py, .step, .stl tracked)
 hardware/cad/.*
 hardware/cad/stl/.*
+hardware/solidworks_battery/exports/.*
+hardware/solidworks_battery/exports/stl/.*
 
 # OS & Editor & SolidWorks Lock Files
 .DS_Store

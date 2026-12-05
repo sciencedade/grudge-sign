@@ -12,6 +12,7 @@
 
 #if defined(GRUDGE_SENSOR_PIR)
 #include "sensors/pir_sensor.h"
+#include "power/battery_monitor.h"
 #else
 #include "sensors/ld2410_sensor.h"
 #endif
@@ -29,6 +30,8 @@ grudge_hw::ConfigStore g_store;
 
 #if defined(GRUDGE_SENSOR_PIR)
 grudge_hw::PirSensor g_sensor(grudge_pins::PIR_DATA);
+grudge_hw::BatteryMonitor g_battery(grudge_pins::VBAT_ADC);
+bool g_wokeFromMotion = false;
 #else
 HardwareSerial g_radarSerial(1);
 grudge_hw::Ld2410Sensor g_sensor(g_radarSerial, grudge_pins::RADAR_RX, grudge_pins::RADAR_TX,
@@ -95,6 +98,12 @@ void setup() {
 #endif
   esp_task_wdt_add(nullptr);
 
+#if defined(GRUDGE_ENABLE_DEEP_SLEEP)
+  g_wokeFromMotion = grudge_hw::PirSensor::wokeFromMotion();
+  grudge_hw::PirSensor::releaseSleepHolds(grudge_pins::SERVO_PWR_EN);
+  g_battery.begin();
+#endif
+
   g_servoDriver.begin(g_servoChoreo);
   g_buzzer.begin();
   g_btnState.begin();
@@ -116,7 +125,17 @@ void setup() {
   }
 
   g_epd.begin();
+  // Skip full E-Ink flash on ext0 motion wakeup to respond immediately
+#if defined(GRUDGE_ENABLE_DEEP_SLEEP)
+  refreshDisplay(!g_wokeFromMotion);
+  auto bat = g_battery.read();
+  if (bat.criticalLow && !Serial) {
+    g_store.flushIfNeeded(g_engine, millis(), true);
+    grudge_hw::PirSensor::enterDeepSleepUntilMotion(grudge_pins::PIR_DATA, grudge_pins::SERVO_PWR_EN);
+  }
+#else
   refreshDisplay(true);
+#endif
 
   uint32_t now = millis();
   if (g_engine.config().restingPose == grudge::RestingPose::ALWAYS_OPEN) {
@@ -217,15 +236,26 @@ void loop() {
   // 6. Emit periodic telemetry (~5 Hz) over USB CDC if host is listening
   if (Serial && (now - g_lastTelemetryMs) >= 200U) {
     g_lastTelemetryMs = now;
+#if defined(GRUDGE_ENABLE_DEEP_SLEEP)
+    auto bat = g_battery.read();
+    std::string line = g_protocol.formatTelemetryEvent(now, present, distanceCm);
+    if (line.size() >= 2 && line[line.size() - 2] == '}') {
+      char buf[48];
+      snprintf(buf, sizeof(buf), ",\"batteryMv\":%u,\"batteryPct\":%u}\n", bat.voltageMv, bat.percent);
+      line.replace(line.size() - 2, 2, buf);
+    }
+    Serial.print(line.c_str());
+#else
     Serial.print(g_protocol.formatTelemetryEvent(now, present, distanceCm).c_str());
+#endif
   }
 
 #if defined(GRUDGE_ENABLE_DEEP_SLEEP)
-  // Optional Door-Battery Mod: sleep cleanly when plaque is closed and nobody is present
+  // Wireless Battery Edition: gate servo rail & sleep cleanly on GPIO4 ext0 until motion
   if (!present && !g_engine.isPlaqueOpen() && !g_servoChoreo.isMoving() &&
       !g_servoChoreo.isPowerEnabled() && !Serial) {
     g_store.flushIfNeeded(g_engine, now, true);
-    grudge_hw::PirSensor::enterDeepSleepUntilMotion(grudge_pins::PIR_DATA);
+    grudge_hw::PirSensor::enterDeepSleepUntilMotion(grudge_pins::PIR_DATA, grudge_pins::SERVO_PWR_EN);
   }
 #endif
 }

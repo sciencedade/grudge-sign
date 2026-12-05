@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import {
+  BatteryCharging,
   Box,
   DoorClosed,
   Eye,
@@ -12,6 +13,7 @@ import {
   Scan,
   Volume2,
   VolumeX,
+  Zap,
 } from 'lucide-react';
 import {
   ALL_STATES,
@@ -21,7 +23,7 @@ import {
   SignState,
 } from '../types/grudge';
 import { playServoWhir, playSwitchClick } from '../protocol/mockDevice';
-import { CameraPreset, GrudgeSign3DCanvas, MountMode } from './GrudgeSign3DCanvas';
+import { CameraPreset, GrudgeSign3DCanvas, HardwareVariant, MountMode } from './GrudgeSign3DCanvas';
 
 interface Props {
   lang: Lang;
@@ -73,6 +75,7 @@ export const FlipSign3DPreview: React.FC<Props> = ({
   const zh = lang === 'zh';
   const [cameraPreset, setCameraPreset] = useState<CameraPreset>('iso');
   const [mountMode, setMountMode] = useState<MountMode>('desk');
+  const [hardwareVariant, setHardwareVariant] = useState<HardwareVariant>('radar');
   const [xrayMode, setXrayMode] = useState(false);
   const [explodedMode, setExplodedMode] = useState(false);
 
@@ -108,8 +111,38 @@ export const FlipSign3DPreview: React.FC<Props> = ({
             {zh ? 'V2 实尺立体工作台 · Pocket-Monolith' : 'V2 3D Hardware Workbench · Pocket-Monolith'}
           </h2>
           <span className="rounded-md border border-black/15 bg-[#1B1D22] px-2 py-0.5 font-mono text-[10px] font-bold text-[#F4F1EA]">
-            126×57×21.5mm
+            {hardwareVariant === 'battery' ? '126×57×29.5mm · 53µA' : '126×57×21.5mm · 24GHz'}
           </span>
+          {/* Hardware Edition Switcher Pill */}
+          <div className="flex gap-1 rounded-lg border border-black/15 bg-[#D4CEC2] p-0.5 text-[11px] font-bold shadow-inner">
+            <button
+              type="button"
+              onClick={() => {
+                clickSfx();
+                setHardwareVariant('radar');
+              }}
+              className={`inline-flex items-center gap-1 rounded-md px-2 py-0.5 transition ${
+                hardwareVariant === 'radar' ? 'hw-keycap-dark text-white' : 'text-black/65 hover:text-black'
+              }`}
+            >
+              <Zap className="h-3 w-3 text-[#FF4D2E]" />
+              {zh ? 'USB 雷达版' : 'USB Radar'}
+            </button>
+            <button
+              type="button"
+              onClick={() => {
+                clickSfx();
+                setHardwareVariant('battery');
+                setMountMode('door');
+              }}
+              className={`inline-flex items-center gap-1 rounded-md px-2 py-0.5 transition ${
+                hardwareVariant === 'battery' ? 'hw-keycap-emerald text-white' : 'text-black/65 hover:text-black'
+              }`}
+            >
+              <BatteryCharging className="h-3 w-3" />
+              {zh ? '无线电池挂门版' : 'Battery Mod'}
+            </button>
+          </div>
           <span className="rounded-md border border-black/15 bg-black/5 px-2 py-0.5 font-mono text-[11px] font-semibold text-black/75">
             {status.restingPose === 'AMBUSH'
               ? zh
@@ -175,11 +208,17 @@ export const FlipSign3DPreview: React.FC<Props> = ({
               </span>
               <span className="text-zinc-600">|</span>
               <span>
-                RADAR:{' '}
+                {hardwareVariant === 'battery' ? 'AM312 PIR: ' : 'RADAR: '}
                 <strong className={inRange ? 'text-[#FF4D2E]' : 'text-emerald-400'}>
                   {status.distanceCm}cm
                 </strong>
               </span>
+              {hardwareVariant === 'battery' && (
+                <>
+                  <span className="text-zinc-600">|</span>
+                  <span className="text-emerald-400">BAT: 3.94V 82% · 53µA</span>
+                </>
+              )}
             </div>
 
             <div className="flex items-center gap-1.5 font-mono text-[11px] font-bold">
@@ -199,6 +238,7 @@ export const FlipSign3DPreview: React.FC<Props> = ({
               simApproachActive={simApproachActive}
               cameraPreset={cameraPreset}
               mountMode={mountMode}
+              hardwareVariant={hardwareVariant}
               xrayMode={xrayMode}
               explodedMode={explodedMode}
               onToggleFlip={flipWithSfx}

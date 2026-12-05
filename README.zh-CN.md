@@ -50,6 +50,7 @@
 
 - **无下巴防屏蔽雷达舱**：`HLK-LD2410C` 移至左侧握持柱下方（`X = -60.6..-38.6 mm`）`1.2 mm` 透波窗后，与右侧 `0°` 闭合翻牌（`X = -36.7..+56.9 mm`）完全错开，无需臃肿“大下巴”即可保证 24GHz 微波无遮挡探测。
 - **桌面 / 挂门通用燕尾导轨**：后盖集成 45° 燕尾槽，`04_Desk_Stand`（紧凑型 `64 × 42 mm` 哑光石墨黑底座）与 `05_Door_Hook_Mount`（背胶 + 挂孔 + 挂绳孔）三秒免工具互换。
+- **纯电池无线挂门版（[hardware/solidworks_battery/](hardware/solidworks_battery/)）**：不想拖一根线挂门上？同步提供 **`AM312 红外 + 103450 2000mAh 软包电池`** 完整 SolidWorks 结构与双电源固件方案（`126×57×29.5 mm` 前后双仓 `1.5 mm` 防穿刺隔板 + `4× Ø5×1.5 mm` 防甩门磁吸限位 + `~53 µA` 深度休眠续航数月），详见 **[无线电池版全套指南](docs/door-battery-mod.md)**。
 - **完整 SolidWorks 工程与制造文件（`hardware/solidworks/`）**：提供 18 个 `.SLDPRT` 零件、4 个 `.SLDASM` 装配体、AP214 `.STEP`（[GrudgeSign_V2_Full_Assembly.step](hardware/solidworks/exports/GrudgeSign_V2_Full_Assembly.step)）、5 个水密 `.STL` 可打印文件及全自动 COM 建模脚本。
 
 ---

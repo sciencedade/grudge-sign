@@ -6,7 +6,7 @@
 namespace grudge_hw {
 
 /**
- * Low-power AM312 PIR sensor driver for the optional LiPo Door-Battery Mod.
+ * Low-power AM312 PIR sensor driver for the Wireless Battery Edition.
  * Reports a deterministic nominal distance (60 cm) when triggered so the core
  * RuleEngine dwell/cooldown pipeline operates identically.
  */
@@ -19,7 +19,9 @@ class PirSensor : public ProximitySensor {
   ProximityReading read() const override { return reading_; }
   const char* driverName() const override { return "AM312-PIR"; }
 
-  static void enterDeepSleepUntilMotion(int rtcPin);
+  static bool wokeFromMotion();
+  static void releaseSleepHolds(int servoPwrPin);
+  static void enterDeepSleepUntilMotion(int rtcPin, int servoPwrPin = -1);
 
  private:
   int dataPin_;
