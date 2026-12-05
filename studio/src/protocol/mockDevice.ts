@@ -69,9 +69,12 @@ export class MockGrudgeDevice {
     this.hasEverTriggered = false;
   }
 
-  setManualFlip(open: boolean): void {
+  setManualFlip(open: boolean, nowMs: number = Date.now()): void {
     this.plaqueOpen = open;
     this.lastTemper = this.config.tiers[this.currentTier()].temper;
+    if (open) {
+      this.lastExitMs = nowMs;
+    }
   }
 
   setRadarInput(present: boolean, distanceCm: number): void {
@@ -256,5 +259,73 @@ export function playWebAudioTone(tone: BuzzerTone): void {
     setTimeout(() => void ctx.close(), 700);
   } catch {
     // Ignore autoplay restriction before user gesture
+  }
+}
+
+/**
+ * Crisp tactile micro-switch click sound for physical 3D button presses.
+ */
+export function playSwitchClick(): void {
+  if (typeof window === 'undefined') return;
+  const AudioCtx =
+    window.AudioContext ||
+    (window as unknown as { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
+  if (!AudioCtx) return;
+
+  try {
+    const ctx = new AudioCtx();
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    osc.type = 'triangle';
+    osc.frequency.setValueAtTime(1450, ctx.currentTime);
+    osc.frequency.exponentialRampToValueAtTime(420, ctx.currentTime + 0.028);
+    gain.gain.setValueAtTime(0.04, ctx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.03);
+    osc.connect(gain);
+    gain.connect(ctx.destination);
+    osc.start(ctx.currentTime);
+    osc.stop(ctx.currentTime + 0.032);
+    setTimeout(() => void ctx.close(), 120);
+  } catch {
+    // Ignore before gesture
+  }
+}
+
+/**
+ * Subtle synthesized MG90S gear motor sweep synchronized with servo temper.
+ */
+export function playServoWhir(temper: ServoTemper): void {
+  if (typeof window === 'undefined') return;
+  const AudioCtx =
+    window.AudioContext ||
+    (window as unknown as { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
+  if (!AudioCtx) return;
+
+  try {
+    const ctx = new AudioCtx();
+    const dur =
+      temper === 'SLAM' || temper === 'JITTER'
+        ? 0.16
+        : temper === 'BRISK'
+          ? 0.24
+          : 0.45;
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    osc.type = 'sawtooth';
+    osc.frequency.setValueAtTime(temper === 'FLOP_DEAD' ? 140 : 195, ctx.currentTime);
+    osc.frequency.linearRampToValueAtTime(
+      temper === 'SLAM' ? 320 : temper === 'FLOP_DEAD' ? 95 : 245,
+      ctx.currentTime + dur * 0.7
+    );
+    osc.frequency.linearRampToValueAtTime(160, ctx.currentTime + dur);
+    gain.gain.setValueAtTime(0.014, ctx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.0008, ctx.currentTime + dur);
+    osc.connect(gain);
+    gain.connect(ctx.destination);
+    osc.start(ctx.currentTime);
+    osc.stop(ctx.currentTime + dur + 0.02);
+    setTimeout(() => void ctx.close(), 600);
+  } catch {
+    // Ignore before gesture
   }
 }

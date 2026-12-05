@@ -101,27 +101,32 @@ export const CardStudioEditor: React.FC<Props> = ({
   if (!card) return null;
 
   return (
-    <div className="space-y-4 rounded-2xl border border-black/10 bg-[#F6F4EF] p-5 shadow-sm">
-      <div className="flex flex-wrap items-center justify-between gap-2">
+    <section className="hw-chassis space-y-4 p-5 sm:p-6">
+      <span className="hw-screw pointer-events-none absolute left-3 top-3" />
+      <span className="hw-screw pointer-events-none absolute right-3 top-3" />
+      <span className="hw-screw pointer-events-none absolute bottom-3 left-3" />
+      <span className="hw-screw pointer-events-none absolute bottom-3 right-3" />
+
+      <div className="flex flex-wrap items-center justify-between gap-2 px-2">
         <div>
-          <h3 className="text-sm font-bold text-[#171717]">
+          <h3 className="text-sm font-extrabold text-[#17181C]">
             {zh ? '2.9" 墨水屏牌面像素工坊 (296×128)' : '2.9" E-Ink Card Studio (296×128)'}
           </h3>
-          <p className="text-xs text-black/55">
+          <p className="text-xs text-black/60">
             {zh
               ? '支持任意中文、颜文字、涂鸦与图片抖动二值化，压缩后通过 USB 下发'
               : 'Supports any CJK font, kaomoji & Atkinson-dithered images over RLE+CRC32'}
           </p>
         </div>
         <div className="flex items-center gap-2">
-          <span className="rounded bg-black/5 px-2 py-1 font-mono text-[11px] text-black/60">
+          <span className="rounded-lg border border-black/15 bg-[#1B1D22] px-2.5 py-1 font-mono text-[11px] font-bold text-zinc-200">
             RLE: {rleSize} / 4736 B
           </span>
           <button
             type="button"
             disabled={!usbConnected}
             onClick={() => onPushSingleCard(card, Boolean(card.customImageDataUrl && useDither))}
-            className="inline-flex items-center gap-1.5 rounded-lg bg-[#171717] px-3 py-1.5 text-xs font-semibold text-white transition hover:bg-black disabled:opacity-40"
+            className="hw-keycap-dark inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-bold disabled:opacity-40"
           >
             <Send className="h-3.5 w-3.5 text-[#FF4D2E]" />
             {zh ? '推送此牌面到真机' : 'Push Card to Device'}
@@ -130,14 +135,14 @@ export const CardStudioEditor: React.FC<Props> = ({
       </div>
 
       {/* 4x4 Slot Matrix Selector */}
-      <div className="rounded-xl border border-black/10 bg-white p-3">
-        <div className="mb-2 text-xs font-bold text-black/60">
-          {zh ? '选择要编辑的「状态 × 记仇阶梯」牌槽 (共 16 张)' : 'Select State × Grudge Tier Slot (16 total)'}
+      <div className="hw-subpanel p-3.5">
+        <div className="mb-2.5 text-xs font-extrabold uppercase tracking-wider text-black/60">
+          {zh ? '机械键盘矩阵 · 16 个「状态 × 记仇阶梯」牌槽' : '4×4 Mechanical Slot Matrix'}
         </div>
-        <div className="grid grid-cols-4 gap-1.5">
+        <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
           {ALL_STATES.map((st) => (
-            <div key={st} className="space-y-1">
-              <div className="text-center font-mono text-[10px] font-bold text-black/50">
+            <div key={st} className="space-y-1.5">
+              <div className="text-center font-mono text-[10px] font-bold uppercase text-black/55">
                 {zh ? STATE_NAMES[st].zh : STATE_NAMES[st].en}
               </div>
               {ALL_TIERS.map((tier) => {
@@ -149,13 +154,13 @@ export const CardStudioEditor: React.FC<Props> = ({
                     key={slot}
                     type="button"
                     onClick={() => onSelectSlot(slot)}
-                    className={`w-full truncate rounded-md border px-2 py-1 text-left text-[11px] transition ${
-                      active
-                        ? 'border-[#FF4D2E] bg-[#FF4D2E]/10 font-bold text-[#171717]'
-                        : 'border-black/10 bg-[#F9F8F5] text-black/70 hover:bg-black/5'
+                    className={`w-full truncate px-2.5 py-1.5 text-left text-[11px] font-bold ${
+                      active ? 'hw-keycap-orange' : 'hw-keycap text-black/80'
                     }`}
                   >
-                    <span className="mr-1 font-mono text-[9px] text-black/40">T{tier}</span>
+                    <span className={`mr-1.5 font-mono text-[9px] ${active ? 'text-white/85' : 'text-black/45'}`}>
+                      T{tier}
+                    </span>
                     {c?.title ?? slot}
                   </button>
                 );
@@ -165,19 +170,21 @@ export const CardStudioEditor: React.FC<Props> = ({
         </div>
       </div>
 
-      {/* Live 1-bit Canvas + Form Controls */}
+      {/* Live 1-bit E-Ink Hardware Bezel + Form Controls */}
       <div className="grid grid-cols-1 gap-4 lg:grid-cols-12">
-        <div className="flex flex-col items-center justify-center rounded-xl border border-black/10 bg-[#E7E3DA] p-4 lg:col-span-6">
-          <div className="w-full max-w-[444px] rounded-lg border-4 border-[#232323] bg-[#F4F1EA] p-2 shadow-md">
-            <canvas
-              ref={previewRef}
-              width={EPD_WIDTH}
-              height={EPD_HEIGHT}
-              className="eink-canvas w-full rounded-sm"
-            />
+        <div className="hw-subpanel flex flex-col items-center justify-center p-5 lg:col-span-6">
+          <div className="hw-bezel w-full max-w-[444px] p-3">
+            <div className="rounded-md bg-[#F4F1EA] p-1.5 shadow-inner">
+              <canvas
+                ref={previewRef}
+                width={EPD_WIDTH}
+                height={EPD_HEIGHT}
+                className="eink-canvas w-full rounded-[2px]"
+              />
+            </div>
           </div>
-          <div className="mt-3 flex flex-wrap items-center justify-center gap-2">
-            <label className="inline-flex cursor-pointer items-center gap-1 rounded-lg border border-black/15 bg-white px-2.5 py-1 text-xs font-medium hover:bg-black/5">
+          <div className="mt-4 flex flex-wrap items-center justify-center gap-2">
+            <label className="hw-keycap inline-flex cursor-pointer items-center gap-1.5 px-3 py-1.5 text-xs font-bold">
               <ImagePlus className="h-3.5 w-3.5 text-[#FF4D2E]" />
               {zh ? '导入底图 (Atkinson 抖动)' : 'Import Image (Dither)'}
               <input type="file" accept="image/*" onChange={handleImageUpload} className="hidden" />
@@ -186,7 +193,7 @@ export const CardStudioEditor: React.FC<Props> = ({
               <button
                 type="button"
                 onClick={() => onUpdateCard({ ...card, customImageDataUrl: undefined })}
-                className="inline-flex items-center gap-1 rounded-lg border border-red-300 bg-red-50 px-2.5 py-1 text-xs text-red-700 hover:bg-red-100"
+                className="hw-keycap inline-flex items-center gap-1 px-3 py-1.5 text-xs font-bold text-red-700"
               >
                 <Trash2 className="h-3.5 w-3.5" />
                 {zh ? '清除底图' : 'Clear Image'}
@@ -195,39 +202,39 @@ export const CardStudioEditor: React.FC<Props> = ({
           </div>
         </div>
 
-        <div className="space-y-3 rounded-xl border border-black/10 bg-white p-4 lg:col-span-6">
-          <div className="grid grid-cols-2 gap-2">
+        <div className="hw-subpanel space-y-3 p-4 lg:col-span-6">
+          <div className="grid grid-cols-2 gap-2.5">
             <div>
-              <label className="mb-1 block text-[11px] font-bold text-black/60">
+              <label className="mb-1 block text-[11px] font-bold text-black/65">
                 {zh ? '主标题' : 'Headline'}
               </label>
               <input
                 type="text"
                 value={card.title}
                 onChange={(e) => onUpdateCard({ ...card, title: e.target.value })}
-                className="w-full rounded-lg border border-black/15 px-2.5 py-1.5 text-sm font-bold outline-none focus:border-[#FF4D2E]"
+                className="w-full rounded-lg border border-black/20 bg-white px-2.5 py-1.5 text-sm font-bold shadow-inner outline-none focus:border-[#FF4D2E]"
               />
             </div>
             <div>
-              <label className="mb-1 block text-[11px] font-bold text-black/60">
+              <label className="mb-1 block text-[11px] font-bold text-black/65">
                 {zh ? '颜文字 / 表情' : 'Kaomoji'}
               </label>
               <input
                 type="text"
                 value={card.kaomoji}
                 onChange={(e) => onUpdateCard({ ...card, kaomoji: e.target.value })}
-                className="w-full rounded-lg border border-black/15 px-2.5 py-1.5 font-mono text-xs outline-none focus:border-[#FF4D2E]"
+                className="w-full rounded-lg border border-black/20 bg-white px-2.5 py-1.5 font-mono text-xs shadow-inner outline-none focus:border-[#FF4D2E]"
               />
             </div>
           </div>
 
-          <div className="flex flex-wrap gap-1">
+          <div className="flex flex-wrap gap-1.5">
             {KAOMOJI_STAMPS.map((k) => (
               <button
                 key={k}
                 type="button"
                 onClick={() => onUpdateCard({ ...card, kaomoji: k })}
-                className="rounded border border-black/10 bg-[#F6F4EF] px-1.5 py-0.5 font-mono text-[10px] hover:border-[#FF4D2E]"
+                className="hw-keycap px-2 py-0.5 font-mono text-[10px] font-semibold"
               >
                 {k}
               </button>
@@ -235,32 +242,32 @@ export const CardStudioEditor: React.FC<Props> = ({
           </div>
 
           <div>
-            <label className="mb-1 block text-[11px] font-bold text-black/60">
+            <label className="mb-1 block text-[11px] font-bold text-black/65">
               {zh ? '记仇副文案' : 'Grudge Subtitle'}
             </label>
             <input
               type="text"
               value={card.subtitle}
               onChange={(e) => onUpdateCard({ ...card, subtitle: e.target.value })}
-              className="w-full rounded-lg border border-black/15 px-2.5 py-1.5 text-xs outline-none focus:border-[#FF4D2E]"
+              className="w-full rounded-lg border border-black/20 bg-white px-2.5 py-1.5 text-xs shadow-inner outline-none focus:border-[#FF4D2E]"
             />
           </div>
 
           <div>
-            <label className="mb-1 block text-[11px] font-bold text-black/60">
+            <label className="mb-1 block text-[11px] font-bold text-black/65">
               {zh ? '底部状态小字' : 'Footer Note'}
             </label>
             <input
               type="text"
               value={card.footerNote}
               onChange={(e) => onUpdateCard({ ...card, footerNote: e.target.value })}
-              className="w-full rounded-lg border border-black/15 px-2.5 py-1.5 font-mono text-xs outline-none focus:border-[#FF4D2E]"
+              className="w-full rounded-lg border border-black/20 bg-white px-2.5 py-1.5 font-mono text-xs shadow-inner outline-none focus:border-[#FF4D2E]"
             />
           </div>
 
-          <div className="grid grid-cols-3 gap-2 pt-1">
+          <div className="grid grid-cols-3 gap-2.5 pt-1">
             <div>
-              <label className="mb-1 block text-[11px] font-bold text-black/60">
+              <label className="mb-1 block text-[11px] font-bold text-black/65">
                 {zh ? '字号' : 'Title px'}
               </label>
               <input
@@ -269,11 +276,11 @@ export const CardStudioEditor: React.FC<Props> = ({
                 max={48}
                 value={card.titleSize}
                 onChange={(e) => onUpdateCard({ ...card, titleSize: Number(e.target.value) })}
-                className="w-full rounded-lg border border-black/15 px-2 py-1 font-mono text-xs"
+                className="w-full rounded-lg border border-black/20 bg-white px-2 py-1 font-mono text-xs shadow-inner"
               />
             </div>
             <div>
-              <label className="mb-1 block text-[11px] font-bold text-black/60">
+              <label className="mb-1 block text-[11px] font-bold text-black/65">
                 {zh ? '边框' : 'Border'}
               </label>
               <select
@@ -281,7 +288,7 @@ export const CardStudioEditor: React.FC<Props> = ({
                 onChange={(e) =>
                   onUpdateCard({ ...card, border: e.target.value as CardBorderStyle })
                 }
-                className="w-full rounded-lg border border-black/15 px-2 py-1 text-xs"
+                className="w-full rounded-lg border border-black/20 bg-white px-2 py-1 text-xs shadow-inner"
               >
                 <option value="DOUBLE">DOUBLE</option>
                 <option value="SOLID">SOLID</option>
@@ -289,7 +296,7 @@ export const CardStudioEditor: React.FC<Props> = ({
                 <option value="NONE">NONE</option>
               </select>
             </div>
-            <div className="flex flex-col justify-end gap-1 text-xs">
+            <div className="flex flex-col justify-end gap-1.5 text-xs font-semibold">
               <label className="flex cursor-pointer items-center gap-1.5">
                 <input
                   type="checkbox"
@@ -306,13 +313,13 @@ export const CardStudioEditor: React.FC<Props> = ({
                   onChange={(e) => onUpdateCard({ ...card, showGrudgeBadge: e.target.checked })}
                   className="accent-[#FF4D2E]"
                 />
-                <span>{zh ? '实时记仇角标' : 'Live Badge'}</span>
+                <span>{zh ? '实时角标' : 'Live Badge'}</span>
               </label>
             </div>
           </div>
 
           {card.customImageDataUrl && (
-            <label className="flex items-center gap-2 text-xs text-black/70">
+            <label className="flex items-center gap-2 text-xs font-medium text-black/75">
               <input
                 type="checkbox"
                 checked={useDither}
@@ -325,6 +332,6 @@ export const CardStudioEditor: React.FC<Props> = ({
           )}
         </div>
       </div>
-    </div>
+    </section>
   );
 };

@@ -544,6 +544,7 @@ def render_view(
     rotate_x_deg: float = 0.0,
     width: int = 1600,
     height: int = 1200,
+    zoom_factor: float = 1.0,
 ) -> Path:
     p = Path(out_png).resolve()
     p.parent.mkdir(parents=True, exist_ok=True)
@@ -563,6 +564,8 @@ def render_view(
         except Exception:
             pass
     doc.ViewZoomtofit2()
+    if mv is not None and abs(zoom_factor - 1.0) > 1e-3:
+        mv.ZoomByFactor(float(zoom_factor))
     doc.GraphicsRedraw2()
 
     bmp_path = p.with_suffix(".bmp")

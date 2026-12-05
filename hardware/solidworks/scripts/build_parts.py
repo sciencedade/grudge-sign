@@ -1,4 +1,4 @@
-"""Build all 18 SolidWorks 2022 .SLDPRT files for GrudgeSign."""
+"""Build all 18 SolidWorks 2022 V2 Pocket-Monolith .SLDPRT files."""
 
 from __future__ import annotations
 
@@ -39,8 +39,8 @@ def build_all_parts(start_idx: int = 1) -> None:
             (12, lambda: pe.build_part_12_cap(sw_app, PARTS_DIR)),
             (13, lambda: pe.build_part_13_mosfet(sw_app, PARTS_DIR)),
             (14, lambda: pe.build_fastener(sw_app, PARTS_DIR, "14_M3x8_SHCS.SLDPRT", 5.5, 3.0, 2.5, 8.0, (52, 56, 62))),
-            (15, lambda: pe.build_fastener(sw_app, PARTS_DIR, "15_M3x20_Hinge_Bolt.SLDPRT", 5.5, 3.0, 2.5, 20.0, (196, 200, 206))),
-            (16, lambda: pe.build_fastener(sw_app, PARTS_DIR, "16_M25x5_Bolt.SLDPRT", 4.2, 1.0, 2.0, 5.0, (196, 200, 206))),
+            (15, lambda: pe.build_fastener(sw_app, PARTS_DIR, "15_M3x14_Hinge_Bolt.SLDPRT", 5.5, 3.0, 2.5, 14.0, (196, 200, 206))),
+            (16, lambda: pe.build_fastener(sw_app, PARTS_DIR, "16_M25x4_Bolt.SLDPRT", 4.2, 1.0, 2.0, 4.0, (196, 200, 206))),
             (17, lambda: pe.build_fastener(sw_app, PARTS_DIR, "17_M2x6_Servo_Screw.SLDPRT", 3.8, 1.8, 1.7, 6.0, (52, 56, 62))),
             (18, lambda: pe.build_part_18_servo_horn(sw_app, PARTS_DIR)),
         ]
@@ -51,7 +51,7 @@ def build_all_parts(start_idx: int = 1) -> None:
         for idx, fn in steps:
             if (only_set is not None and idx in only_set) or (only_set is None and idx >= start_idx):
                 fn()
-        print("ALL SOLIDWORKS PARTS BUILT SUCCESSFULLY!")
+        print("ALL V2 SOLIDWORKS PARTS BUILT SUCCESSFULLY!")
     finally:
         swu.restore_solidworks(sw_app)
 

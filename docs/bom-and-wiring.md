@@ -16,8 +16,8 @@
 | 6 | Decoupling Caps | `1000 µF / 10V` electrolytic + `100 nF (0.1 µF)` ceramic | 1+1 | ¥1 / $0.15 | **Mandatory** across 5V servo bus to prevent brownouts |
 | 7 | Tactile Switches | `6×6×7 mm` 2/4-pin momentary push buttons | 2 | ¥1 / $0.15 | `BTN_STATE` (cycle state) & `BTN_ACTION` (flip/forgive) |
 | 8 | Passive Buzzer | `12×9.5 mm` 5V/3.3V **passive** piezo buzzer (NOT active!) | 1 | ¥2 / $0.25 | Driven by LEDC PWM on GPIO13 |
-| 9 | Fasteners | `M3×8 mm` ×6, `M3×20 mm` ×1 (right hinge pivot), `M2.5×5 mm` ×4, `M2×6 mm` ×2 | 1 set | ¥3 / $0.45 | Self-tapping into PLA pilot holes or M3 brass inserts |
-| 10 | 3D Printed Parts | ~110g Matte Black / Bone White PLA+ | 5 parts | ¥10 / $1.40 | Housing, Rear Cover, Flip Plaque, Desk Stand, Door Hook |
+| 9 | Fasteners | `M3×8 mm` ×4, `M3×14 mm` ×1 (right hinge pivot), `M2.5×4 mm` ×4, `M2×6 mm` ×2 | 1 set | ¥3 / $0.45 | Self-tapping into PLA pilot holes |
+| 10 | 3D Printed Parts | ~85 cm³ Bone Matte / Graphite PLA+ (`65.2%` smaller V2 Pocket-Monolith) | 5 parts | ¥8 / $1.10 | Housing, Rear Cover, Slim Flip Plaque, Compact Desk Stand, Door Hook |
 | 11 | Mounting & Cable | Thin `USB-C` right-angle cable (2m) + `3M VHB` tape (for door mount) | 1 | ¥4 / $0.60 | Power + WebSerial studio editing |
 
 ---
@@ -53,30 +53,30 @@
 
 ---
 
-## 3. 3D Printing Parameters (FDM / 0.4 mm Nozzle)
+## 3. 3D Printing Parameters (FDM / 0.4 mm Nozzle · V2 Pocket-Monolith)
 
-SolidWorks 2022 watertight STLs live in `hardware/solidworks/exports/stl/` (`01_Base_Housing.STL` .. `05_Door_Hook_Mount.STL`), alongside the zero-interference AP214 assembly `hardware/solidworks/exports/GrudgeSign_Full_Assembly.step` and parametric `build123d` STLs in `hardware/cad/stl/`.
+SolidWorks 2022 V2 watertight STLs live in `hardware/solidworks/exports/stl/` (`01_Base_Housing.STL` .. `05_Door_Hook_Mount.STL`, `84,912 mm³` total, 0 interferences verified), alongside `hardware/solidworks/exports/GrudgeSign_V2_Full_Assembly.step`. See [v2-pocket-monolith.md](v2-pocket-monolith.md) for full V1 vs V2 dimensional gains.
 
 | Part File (`hardware/solidworks/exports/stl/`) | Orientation | Layer Height | Perimeters | Infill | Supports |
 |----------------------------------------------|-------------|--------------|------------|--------|----------|
-| `01_Base_Housing.STL` (`base_housing.stl`) | Front face (`Z=30`) down on bed | 0.20 mm | 4 walls | 20% Gyroid | Minimal (tree supports for servo bore only) |
-| `02_Rear_Cover.STL` (`rear_cover.stl`) | Flat inner face (`Z=0`) on bed | 0.20 mm | 4 walls | 25% | None |
-| `03_Flip_Plaque.STL` (`flip_plaque.stl`) | Matte backplate (`Z=+17.9`) down | 0.16 mm | 4 walls | 20% | None |
-| `04_Desk_Stand.STL` (`desk_stand.stl`) | Wide foot (`Y=0`) flat on bed | 0.20 mm | 4 walls | 25% | None |
-| `05_Door_Hook_Mount.STL` (`door_hook_mount.stl`) | Flat rear back on bed | 0.20 mm | 4 walls | 30% | None |
+| `01_Base_Housing.STL` | Front face (`Z=21.5`) down on bed | 0.20 mm | 4 walls | 20% Gyroid | Minimal (tree supports for servo bore only) |
+| `02_Rear_Cover.STL` | Flat inner face (`Z=0`) on bed | 0.20 mm | 4 walls | 25% | None |
+| `03_Flip_Plaque.STL` | Matte backplate (`Z=+15.2`) down | 0.16 mm | 4 walls | 20% | None |
+| `04_Desk_Stand.STL` | Compact foot (`Y=0`) flat on bed | 0.20 mm | 4 walls | 25% | None |
+| `05_Door_Hook_Mount.STL` | Flat rear back on bed | 0.20 mm | 4 walls | 30% | None |
 
-### SolidWorks 2022 Internal Assembly & Section Reference
+### SolidWorks 2022 V2 Internal Assembly & Section Reference
 
 | Internal Exploded View | `X = 0` Section Cutaway |
 | :---: | :---: |
-| ![SolidWorks Internal Exploded View](images/sw_03_internal_exploded.png) | ![SolidWorks Section Cutaway](images/sw_04_section_cutaway.png) |
+| ![SolidWorks V2 Internal Exploded View](images/sw_v2_03_internal_exploded.png) | ![SolidWorks V2 Section Cutaway](images/sw_v2_04_section_cutaway.png) |
 
 ---
 
 ## 4. Step-by-Step Assembly & Servo Zeroing
 
 1. **Flash & Zero Servo First**: Before screwing on the servo horn, flash `esp32s3_radar` firmware and connect via WebSerial Studio. Set `Resting Pose = AMBUSH` (plaque closed `0°`) so the MG90S centers accurately at `0°`.
-2. **Mount E-Ink into `flip_plaque`**: Route the 8-pin JST-PH cable through the right hinge knuckle notch, seat the Waveshare 2.9" PCB into the plaque pocket, and secure with 4× `M2.5×5 mm` screws.
-3. **Install Servo & Hinge**: Seat the `MG90S` into the left tower pocket of `base_housing` with the output shaft exiting toward the center gap; attach the trimmed single-arm servo horn at `0°` (pointing straight down along the closed plaque) and press into the left knuckle pocket. Thread an `M3×20 mm` screw through the right hinge tower into the right plaque knuckle as the passive pivot axle.
-4. **Seat Radar & MCU**: Press the `HLK-LD2410C` into the lower chin pocket (`Z=2..20 mm`) facing the thin `1.4 mm` front window. Insert the two tactile switches into the top right tower, seat the passive buzzer against the acoustic grille, and tuck the ESP32-S3 into the center bay with its USB-C port aligned to the right-wall cutout.
-5. **Close & Mount**: Fasten `rear_cover` with 4× `M3×8 mm` screws. Slide `desk_stand` onto the rear dovetail rail for desk placement, or slide `door_hook_mount` with `3M VHB` tape / keyhole screws for door mounting.
+2. **Mount E-Ink into `03_Flip_Plaque`**: Route the 8-pin JST-PH cable around the right knuckle notch, seat the Waveshare 2.9" PCB onto the 4 corner pocket pads, and secure with 4× `M2.5×4 mm` screws.
+3. **Install Servo & Hinge**: Seat the `MG90S` into the upper-left grip pocket of `01_Base_Housing` with 2× `M2×6 mm` screws; seat the trimmed single-arm servo horn at `0°` into the left knuckle slot. Thread 1× `M3×14 mm` screw through the minimal `5.6 mm` right ear counterbore into the right plaque knuckle.
+4. **Seat Radar, Switches & MCU**: Press the `HLK-LD2410C` into the lower-left grip pocket behind the `1.2 mm` front RF window. Slide the two `6×6 mm` switches behind the radar (`-X` side wall holes), seat the `12 mm` buzzer facing the rear grille, and tuck the ESP32-S3 onto the center standoffs with dual USB-C ports aligned to the right-wall cutout.
+5. **Close & Mount**: Fasten `02_Rear_Cover` with 4× `M3×8 mm` screws. Slide `04_Desk_Stand` (`64 × 42 mm`) onto the rear dovetail rail for desk placement, or swap to `05_Door_Hook_Mount` with `3M VHB` tape / keyhole screws for door mounting.

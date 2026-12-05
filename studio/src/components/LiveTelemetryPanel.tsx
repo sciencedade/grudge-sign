@@ -19,25 +19,30 @@ export const LiveTelemetryPanel: React.FC<Props> = ({
   const zh = lang === 'zh';
 
   return (
-    <div className="grid grid-cols-1 gap-4 rounded-2xl border border-black/10 bg-[#F6F4EF] p-5 shadow-sm lg:grid-cols-12">
-      {/* Grudge Timeline */}
-      <div className="rounded-xl border border-black/10 bg-white p-4 lg:col-span-6">
+    <section className="hw-chassis grid grid-cols-1 gap-4 p-5 sm:p-6 lg:grid-cols-12">
+      <span className="hw-screw pointer-events-none absolute left-3 top-3" />
+      <span className="hw-screw pointer-events-none absolute right-3 top-3" />
+      <span className="hw-screw pointer-events-none absolute bottom-3 left-3" />
+      <span className="hw-screw pointer-events-none absolute bottom-3 right-3" />
+
+      {/* Grudge Timeline Ledger */}
+      <div className="hw-subpanel p-4 lg:col-span-6">
         <div className="mb-3 flex items-center justify-between">
           <div className="flex items-center gap-2">
             <Activity className="h-4 w-4 text-[#FF4D2E]" />
-            <h3 className="text-xs font-bold uppercase tracking-wider text-black/80">
+            <h3 className="text-xs font-extrabold uppercase tracking-wider text-black/80">
               {zh ? '今日记仇小本本 (打扰日志)' : 'Today Disturbance Ledger'}
             </h3>
           </div>
-          <span className="font-mono text-xs font-bold text-[#FF4D2E]">
+          <span className="rounded bg-[#FF4D2E]/15 px-2 py-0.5 font-mono text-xs font-bold text-[#FF4D2E]">
             {events.length} {zh ? '条记录' : 'events'}
           </span>
         </div>
 
         {events.length === 0 ? (
-          <div className="rounded-lg border border-dashed border-black/15 py-8 text-center text-xs text-black/45">
+          <div className="rounded-xl border border-dashed border-black/20 bg-black/[0.03] py-8 text-center text-xs text-black/50">
             {zh
-              ? '今天暂时风平浪静。点击上方「模拟有人靠近并停留」试试触发记仇！'
+              ? '今天暂时风平浪静。点击上方「模拟有人靠近停留」试试触发记仇！'
               : 'Peaceful so far today. Trigger an approach above to test grudge logging!'}
           </div>
         ) : (
@@ -45,22 +50,22 @@ export const LiveTelemetryPanel: React.FC<Props> = ({
             {events.map((ev) => (
               <div
                 key={ev.id}
-                className="flex items-center justify-between rounded-lg border border-black/10 bg-[#FAF8F4] px-3 py-1.5 font-mono text-[11px]"
+                className="flex items-center justify-between rounded-lg border border-black/10 bg-white px-3 py-1.5 font-mono text-[11px] shadow-sm"
               >
                 <span className="text-black/55">{ev.timeLabel}</span>
                 <span className="font-bold text-[#FF4D2E]">#{ev.grudgeAfter}</span>
                 <span>{ev.distanceCm > 0 ? `${ev.distanceCm}cm` : 'RADAR'}</span>
-                <span className="rounded bg-black/5 px-1.5 py-0.5">{ev.effectiveState}</span>
-                <span className="text-black/60">{ev.temper}</span>
+                <span className="rounded bg-black/5 px-1.5 py-0.5 font-bold">{ev.effectiveState}</span>
+                <span className="text-black/65">{ev.temper}</span>
               </div>
             ))}
           </div>
         )}
       </div>
 
-      {/* Serial NDJSON Console */}
-      <div className="rounded-xl border border-black/10 bg-[#171717] p-4 text-zinc-200 lg:col-span-6">
-        <div className="mb-3 flex items-center justify-between">
+      {/* Recessed Dark Serial NDJSON Console */}
+      <div className="hw-well p-4 text-zinc-200 lg:col-span-6">
+        <div className="mb-3 flex items-center justify-between border-b border-white/10 pb-2">
           <div className="flex items-center gap-2">
             <Terminal className="h-4 w-4 text-[#FF4D2E]" />
             <h3 className="font-mono text-xs font-bold uppercase tracking-wider text-zinc-300">
@@ -71,7 +76,7 @@ export const LiveTelemetryPanel: React.FC<Props> = ({
             PARTIAL REFRESHES: {status.partialRefreshCount}
           </span>
         </div>
-        <div className="h-52 space-y-1 overflow-y-auto font-mono text-[11px]">
+        <div className="h-48 space-y-1 overflow-y-auto font-mono text-[11px]">
           {logs.length === 0 ? (
             <div className="text-zinc-500">
               {zh ? '// 等待串口或虚拟事件输出...' : '// Waiting for serial or virtual telemetry...'}
@@ -97,6 +102,6 @@ export const LiveTelemetryPanel: React.FC<Props> = ({
           )}
         </div>
       </div>
-    </div>
+    </section>
   );
 };

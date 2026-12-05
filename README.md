@@ -32,21 +32,25 @@ Put it on your **office desk** or hang it on your **dorm / studio door**.
 
 ---
 
-## SolidWorks 2022 Realistic Assembly & CAD Renders
+## SolidWorks 2022 Realistic Assembly & V2 Pocket-Monolith Redesign
 
-Modeled part-by-part in **SolidWorks 2022** with datasheet-accurate multi-body electronics (`ESP32-S3-DevKitC-1`, `HLK-LD2410C`, `MG90S` metal-gear servo + horn, `Waveshare 2.9" E-Ink V2`, tactile switches, `12 mm` buzzer, `1000 µF` capacitor, `AO3400` MOSFET, `M2`/`M2.5`/`M3` fasteners) and verified with **0 interferences** across `Open_180`, `Closed_0`, and `Door_Mount` assemblies via SolidWorks `InterferenceDetectionManager`.
+Modeled part-by-part in **SolidWorks 2022** with datasheet-accurate multi-body electronics (`ESP32-S3-DevKitC-1`, `HLK-LD2410C`, `MG90S` metal-gear servo + horn, `Waveshare 2.9" E-Ink V2`, side tactile switches, `12 mm` buzzer, `1000 µF` capacitor, `AO3400` MOSFET, `M2`/`M2.5×4`/`M3×8`/`M3×14` fasteners) and verified with **0 interferences** across `Open_180`, `Closed_0`, and `Door_Mount` assemblies via SolidWorks `InterferenceDetectionManager`.
 
-| 180° Deployed Assembly (Isometric) | 0° Closed Ambush Pose | Internal Exploded View |
+Compared to V1 (`152 × 83 × 30 mm`), **V2 Pocket-Monolith** shrinks the chassis to **`126 × 57 × 21.5 mm`** (`38.4 mm` center height, `5.6 mm` minimal right ear, `1.8 mm` ultra-slim E-Ink wing bezels), cutting total 3D-printable plastic volume by **65.2%** (`244,300 → 84,912 mm³`) while dramatically raising visual screen-to-body ratio (**[V1 vs V2 Redesign Notes](docs/v2-pocket-monolith.md)**).
+
+| 180° Deployed Assembly (V2 Iso) | 0° Closed Ambush Pose | Front Elevation (High Screen Ratio) |
 | :---: | :---: | :---: |
-| ![SolidWorks 180° Open Assembly](docs/images/sw_01_open_iso.png) | ![SolidWorks 0° Closed Assembly](docs/images/sw_02_closed_iso.png) | ![SolidWorks Internal Exploded View](docs/images/sw_03_internal_exploded.png) |
+| ![SolidWorks V2 180° Open](docs/images/sw_v2_01_open_iso.png) | ![SolidWorks V2 0° Closed](docs/images/sw_v2_02_closed_iso.png) | ![SolidWorks V2 Front Elevation](docs/images/sw_v2_06_front_elevation_open.png) |
 
-| Section Cutaway (`X = 0` Radar Chin & Bay) | Rear Door-Hook Dovetail Assembly |
-| :---: | :---: |
-| ![SolidWorks Section Cutaway](docs/images/sw_04_section_cutaway.png) | ![SolidWorks Door Mount Rear View](docs/images/sw_05_door_mount_rear.png) |
+| Internal Exploded View | `X = 0` Section Cutaway | Rear Door-Hook Dovetail |
+| :---: | :---: | :---: |
+| ![SolidWorks V2 Internal Exploded](docs/images/sw_v2_03_internal_exploded.png) | ![SolidWorks V2 Section Cutaway](docs/images/sw_v2_04_section_cutaway.png) | ![SolidWorks V2 Door Mount Rear](docs/images/sw_v2_05_door_mount_rear.png) |
 
-- **Unobstructed 24 GHz RF Chin**: `HLK-LD2410C` sits inside the lower front chin (`Z = 2..20 mm`) behind a `1.4 mm` PLA window—completely clear of the E-Ink PCB's copper ground plane.
-- **Universal Dovetail Mount**: Slide onto `04_Desk_Stand` (`12°` desk stand) or swap in seconds to `05_Door_Hook_Mount` (3M VHB + keyhole slots + lanyard eyelet) for doors.
-- **Full Native SolidWorks + Neutral Exports (`hardware/solidworks/`)**: Includes 18 `.SLDPRT` parts, 4 `.SLDASM` assemblies, AP214 `.STEP` ([GrudgeSign_Full_Assembly.step](hardware/solidworks/exports/GrudgeSign_Full_Assembly.step)), 5 watertight `.STL` files (`200×200 mm` FDM bed ready, `0.2 mm` layer), and reproducible COM automation scripts.
+![V1 vs V2 Size & Screen Ratio Comparison](docs/images/v1_vs_v2_comparison.png)
+
+- **Radar Under Left Grip (Zero Chin Bloat)**: `HLK-LD2410C` moves into the lower-left grip (`X = -60.6..-38.6 mm`) behind a `1.2 mm` PLA RF window—100% laterally offset from the closed `0°` E-Ink wing (`X = -36.7..+56.9 mm`) so 24 GHz waves remain completely unobstructed.
+- **Universal Dovetail Mount**: Slide onto the compact `64 × 42 mm` matte-graphite `04_Desk_Stand` or swap in seconds to `05_Door_Hook_Mount` (3M VHB + keyhole slots + lanyard eyelet).
+- **Full Native SolidWorks + Neutral Exports (`hardware/solidworks/`)**: Includes 18 `.SLDPRT` parts, 4 `.SLDASM` assemblies, AP214 `.STEP` ([GrudgeSign_V2_Full_Assembly.step](hardware/solidworks/exports/GrudgeSign_V2_Full_Assembly.step)), 5 watertight `.STL` files (`84,912 mm³` total), and reproducible COM automation scripts.
 
 ---
 

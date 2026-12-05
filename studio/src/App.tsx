@@ -280,8 +280,8 @@ export function App() {
     ctx.fillStyle = '#171717';
     ctx.fillRect(28, 28, poster.width - 56, 76);
     ctx.fillStyle = '#F4F1EA';
-    ctx.font = '900 28px "Inter", "Noto Sans SC", sans-serif';
-    ctx.fillText('GRUDGESIGN · 记仇机械翻牌门牌', 52, 76);
+    ctx.font = '900 26px "Inter", "Noto Sans SC", sans-serif';
+    ctx.fillText('GRUDGESIGN V2 · POCKET-MONOLITH', 52, 76);
     ctx.fillStyle = '#FF4D2E';
     ctx.font = '700 18px "JetBrains Mono", monospace';
     ctx.fillText(`TODAY GRUDGE #${status.grudgeCount}`, 670, 74);
@@ -315,7 +315,7 @@ export function App() {
   };
 
   return (
-    <div className="min-h-screen bg-[#F2EFE9] pb-16">
+    <div className="desk-surface min-h-screen pb-16">
       <ConnectionBar
         lang={lang}
         onToggleLang={() => setLang((l) => (l === 'zh' ? 'en' : 'zh'))}
@@ -338,6 +338,7 @@ export function App() {
           lang={lang}
           status={status}
           activeCard={activeCard}
+          triggerDistanceCm={config.triggerDistanceCm}
           simApproachActive={simApproachActive}
           onToggleSimApproach={(a) => void handleToggleSimApproach(a)}
           onChangeDistance={handleChangeDistance}

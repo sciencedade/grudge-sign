@@ -48,50 +48,60 @@ export const ConnectionBar: React.FC<Props> = ({
   const zh = lang === 'zh';
 
   return (
-    <header className="sticky top-0 z-30 border-b border-black/10 bg-[#F2EFE9]/95 backdrop-blur">
+    <header className="sticky top-0 z-30 border-b border-black/15 bg-gradient-to-b from-[#EDEAE2]/95 to-[#E2DDD2]/95 shadow-[0_8px_20px_-10px_rgba(0,0,0,0.28)] backdrop-blur">
       <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-4 py-3">
         <div className="flex items-center gap-3">
-          <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-[#171717] text-[#F4F1EA] shadow-sm">
+          <div className="hw-keycap-dark flex h-10 w-10 items-center justify-center rounded-xl">
             <Cpu className="h-5 w-5 text-[#FF4D2E]" />
           </div>
           <div>
-            <div className="flex items-center gap-2">
-              <h1 className="text-base font-bold tracking-tight text-[#171717]">
-                GrudgeSign <span className="font-normal text-black/50">· 记仇翻牌上位机</span>
+            <div className="flex flex-wrap items-center gap-2">
+              <h1 className="text-base font-extrabold tracking-tight text-[#17181C]">
+                GrudgeSign <span className="font-semibold text-black/55">· 记仇翻牌上位机</span>
               </h1>
-              <span className="rounded bg-[#171717] px-1.5 py-0.5 font-mono text-[10px] font-semibold text-[#F4F1EA]">
-                v1.0
+              <span className="rounded-md bg-[#17181C] px-2 py-0.5 font-mono text-[10px] font-bold text-[#F4F1EA] shadow-sm">
+                v2.0 Pocket-Monolith
               </span>
+              <span
+                className={`hw-led ${
+                  transportMode === 'mock'
+                    ? 'hw-led-emerald'
+                    : usbConnected
+                      ? 'hw-led-orange'
+                      : 'hw-led-off'
+                }`}
+                title={transportMode === 'mock' ? '3D Simulator Active' : 'USB Serial Status'}
+              />
             </div>
-            <p className="text-xs text-black/55">
+            <p className="text-xs text-black/60">
               {zh
-                ? '180° 机械墨水屏反社交门牌 · 免安装 WebSerial + 3D 虚拟模拟器'
-                : '180° Electromechanical E-Ink Plaque · WebSerial + 3D Simulator'}
+                ? '180° 机械墨水屏反社交门牌 · Three.js 实时实尺 3D 工作台 + 免安装 WebSerial'
+                : '180° Electromechanical E-Ink Plaque · Three.js V2 3D Workbench + WebSerial'}
             </p>
           </div>
         </div>
 
         <div className="flex flex-wrap items-center gap-2">
-          {/* Mode Switcher */}
-          <div className="flex rounded-lg border border-black/15 bg-[#E7E3DA] p-0.5 text-xs font-medium">
+          {/* Recessed Mode Switcher Bay */}
+          <div className="flex gap-1 rounded-xl border border-black/15 bg-[#D4CEC2] p-1 text-xs font-bold shadow-inner">
             <button
               type="button"
               onClick={() => onSwitchMode('mock')}
-              className={`rounded-md px-2.5 py-1 transition ${
+              className={`rounded-lg px-3 py-1.5 transition ${
                 transportMode === 'mock'
-                  ? 'bg-[#171717] text-white shadow-sm'
-                  : 'text-black/70 hover:text-black'
+                  ? 'hw-keycap-dark text-white'
+                  : 'text-black/65 hover:text-black'
               }`}
             >
-              {zh ? '3D 虚拟硬件' : 'Virtual Sim'}
+              {zh ? '3D 虚拟硬件' : 'Virtual 3D'}
             </button>
             <button
               type="button"
               onClick={() => onSwitchMode('usb')}
-              className={`rounded-md px-2.5 py-1 transition ${
+              className={`rounded-lg px-3 py-1.5 transition ${
                 transportMode === 'usb'
-                  ? 'bg-[#FF4D2E] text-white shadow-sm'
-                  : 'text-black/70 hover:text-black'
+                  ? 'hw-keycap-orange text-white'
+                  : 'text-black/65 hover:text-black'
               }`}
             >
               {zh ? 'USB 真机' : 'USB Hardware'}
@@ -105,7 +115,7 @@ export const ConnectionBar: React.FC<Props> = ({
                   type="button"
                   disabled={!usbSupported}
                   onClick={onConnectUsb}
-                  className="inline-flex items-center gap-1.5 rounded-lg bg-[#FF4D2E] px-3 py-1.5 text-xs font-semibold text-white shadow-sm transition hover:bg-[#e54023] disabled:opacity-40"
+                  className="hw-keycap-orange inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-bold disabled:opacity-40"
                 >
                   <Usb className="h-3.5 w-3.5" />
                   {usbSupported
@@ -121,7 +131,7 @@ export const ConnectionBar: React.FC<Props> = ({
                   <button
                     type="button"
                     onClick={onSyncClock}
-                    className="inline-flex items-center gap-1 rounded-lg border border-black/15 bg-white px-2.5 py-1.5 text-xs font-medium hover:bg-black/5"
+                    className="hw-keycap inline-flex items-center gap-1 px-2.5 py-1.5 text-xs font-semibold"
                   >
                     <RefreshCw className="h-3.5 w-3.5" />
                     {zh ? '校时' : 'Sync Clock'}
@@ -130,7 +140,7 @@ export const ConnectionBar: React.FC<Props> = ({
                     type="button"
                     onClick={onPushAll}
                     disabled={pushProgress !== null}
-                    className="inline-flex items-center gap-1.5 rounded-lg bg-[#171717] px-3 py-1.5 text-xs font-semibold text-white hover:bg-black disabled:opacity-60"
+                    className="hw-keycap-dark inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-bold disabled:opacity-60"
                   >
                     <Send className="h-3.5 w-3.5 text-[#FF4D2E]" />
                     {pushProgress ?? (zh ? '一键烧录全部牌面与规则' : 'Flash All Cards & Rules')}
@@ -138,7 +148,7 @@ export const ConnectionBar: React.FC<Props> = ({
                   <button
                     type="button"
                     onClick={onDisconnectUsb}
-                    className="inline-flex items-center gap-1 rounded-lg border border-black/15 bg-white px-2.5 py-1.5 text-xs text-black/70 hover:bg-black/5"
+                    className="hw-keycap inline-flex items-center gap-1 px-2.5 py-1.5 text-xs text-black/70"
                   >
                     <WifiOff className="h-3.5 w-3.5" />
                   </button>
@@ -150,7 +160,7 @@ export const ConnectionBar: React.FC<Props> = ({
           <button
             type="button"
             onClick={onExportPoster}
-            className="inline-flex items-center gap-1 rounded-lg border border-black/15 bg-white px-2.5 py-1.5 text-xs font-medium hover:bg-black/5"
+            className="hw-keycap inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-bold"
             title={zh ? '导出社交平台分享海报 PNG' : 'Export shareable poster PNG'}
           >
             <Share2 className="h-3.5 w-3.5 text-[#FF4D2E]" />
@@ -160,14 +170,14 @@ export const ConnectionBar: React.FC<Props> = ({
           <button
             type="button"
             onClick={onExportPack}
-            className="inline-flex items-center gap-1 rounded-lg border border-black/15 bg-white px-2.5 py-1.5 text-xs font-medium hover:bg-black/5"
+            className="hw-keycap inline-flex items-center gap-1 px-2.5 py-1.5 text-xs font-semibold"
             title={zh ? '导出规则与牌面配置 JSON' : 'Export pack JSON'}
           >
             <Download className="h-3.5 w-3.5" />
             {zh ? '导出包' : 'Export'}
           </button>
 
-          <label className="inline-flex cursor-pointer items-center gap-1 rounded-lg border border-black/15 bg-white px-2.5 py-1.5 text-xs font-medium hover:bg-black/5">
+          <label className="hw-keycap inline-flex cursor-pointer items-center gap-1 px-2.5 py-1.5 text-xs font-semibold">
             <Upload className="h-3.5 w-3.5" />
             {zh ? '导入包' : 'Import'}
             <input type="file" accept=".json" onChange={onImportPack} className="hidden" />
@@ -176,7 +186,7 @@ export const ConnectionBar: React.FC<Props> = ({
           <button
             type="button"
             onClick={onToggleLang}
-            className="inline-flex items-center gap-1 rounded-lg border border-black/15 bg-white px-2.5 py-1.5 font-mono text-xs font-semibold hover:bg-black/5"
+            className="hw-keycap inline-flex items-center gap-1 px-2.5 py-1.5 font-mono text-xs font-bold"
           >
             <Languages className="h-3.5 w-3.5" />
             {zh ? 'EN' : '中'}
