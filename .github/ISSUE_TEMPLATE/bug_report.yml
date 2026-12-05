@@ -1,0 +1,29 @@
+name: Bug Report
+description: Report a firmware, WebSerial Studio, CLI, or 3D CAD issue
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: dropdown
+    id: component
+    attributes:
+      label: Subsystem
+      options:
+        - Firmware (ESP32-S3)
+        - WebSerial Studio
+        - Python CLI
+        - 3D CAD / STL
+        - Hardware Wiring / BOM
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: What happened?
+      description: Clear description of the bug and reproduction steps.
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: Environment
+      placeholder: "Board: ESP32-S3-DevKitC-1 / Browser: Chrome 131 / OS: Windows 11"

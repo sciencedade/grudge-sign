@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 300" width="1100" height="300">
+  <rect width="1100" height="300" rx="16" fill="#F6F4EF" stroke="#D6D3CD"/>
+  <text x="36" y="44" font-family="Inter, Noto Sans SC, sans-serif" font-size="19" font-weight="800" fill="#171717">GrudgeSign System Architecture &amp; Data Flow</text>
+
+  <g transform="translate(36, 74)">
+    <rect width="210" height="186" rx="12" fill="#FFFFFF" stroke="#171717" stroke-width="1.5"/>
+    <text x="16" y="28" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" fill="#FF4D2E">1. SENSING</text>
+    <text x="16" y="56" font-family="Inter, sans-serif" font-size="15" font-weight="800" fill="#171717">ProximitySensor</text>
+    <text x="16" y="84" font-family="JetBrains Mono, monospace" font-size="11" fill="#444">• HLK-LD2410C (24GHz)</text>
+    <text x="16" y="106" font-family="JetBrains Mono, monospace" font-size="11" fill="#444">• Dwell &gt; 1.2s filter</text>
+    <text x="16" y="128" font-family="JetBrains Mono, monospace" font-size="11" fill="#444">• Cooldown + Linger</text>
+    <text x="16" y="150" font-family="JetBrains Mono, monospace" font-size="11" fill="#666">• AM312 PIR (Optional)</text>
+  </g>
+
+  <path d="M 252 167 L 288 167" stroke="#FF4D2E" stroke-width="3" marker-end="url(#arrow)"/>
+
+  <g transform="translate(294, 74)">
+    <rect width="235" height="186" rx="12" fill="#171717" stroke="#171717" stroke-width="1.5"/>
+    <text x="16" y="28" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" fill="#FF7A59">2. GRUDGE CORE</text>
+    <text x="16" y="56" font-family="Inter, sans-serif" font-size="15" font-weight="800" fill="#F4F1EA">Unified RuleEngine</text>
+    <text x="16" y="84" font-family="JetBrains Mono, monospace" font-size="11" fill="#D4D4D8">• MATRIX / AUTO_ESCALATE</text>
+    <text x="16" y="106" font-family="JetBrains Mono, monospace" font-size="11" fill="#D4D4D8">• Tier 0..3 Resolution</text>
+    <text x="16" y="128" font-family="JetBrains Mono, monospace" font-size="11" fill="#D4D4D8">• Auto-Dead Override</text>
+    <text x="16" y="150" font-family="JetBrains Mono, monospace" font-size="11" fill="#D4D4D8">• Midnight Rollover</text>
+  </g>
+
+  <path d="M 535 167 L 571 167" stroke="#FF4D2E" stroke-width="3"/>
+
+  <g transform="translate(577, 74)">
+    <rect width="230" height="186" rx="12" fill="#FFFFFF" stroke="#171717" stroke-width="1.5"/>
+    <text x="16" y="28" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" fill="#FF4D2E">3. PERFORMANCE</text>
+    <text x="16" y="56" font-family="Inter, sans-serif" font-size="15" font-weight="800" fill="#171717">Physical Output</text>
+    <text x="16" y="84" font-family="JetBrains Mono, monospace" font-size="11" fill="#444">• 2.9" E-Ink (~0.4s)</text>
+    <text x="16" y="106" font-family="JetBrains Mono, monospace" font-size="11" fill="#444">• Hidden Anti-Ghost</text>
+    <text x="16" y="128" font-family="JetBrains Mono, monospace" font-size="11" fill="#444">• 180° Servo Tempers</text>
+    <text x="16" y="150" font-family="JetBrains Mono, monospace" font-size="11" fill="#444">• Passive Piezo Tone</text>
+  </g>
+
+  <path d="M 813 167 L 849 167" stroke="#171717" stroke-width="3" stroke-dasharray="5,4"/>
+
+  <g transform="translate(855, 74)">
+    <rect width="210" height="186" rx="12" fill="#FFF7ED" stroke="#EA580C" stroke-width="1.5"/>
+    <text x="16" y="28" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" fill="#EA580C">4. USB STUDIO &amp; CLI</text>
+    <text x="16" y="56" font-family="Inter, sans-serif" font-size="15" font-weight="800" fill="#171717">NDJSON + RLE</text>
+    <text x="16" y="84" font-family="JetBrains Mono, monospace" font-size="11" fill="#444">• WebSerial Studio</text>
+    <text x="16" y="106" font-family="JetBrains Mono, monospace" font-size="11" fill="#444">• 3D Virtual Simulator</text>
+    <text x="16" y="128" font-family="JetBrains Mono, monospace" font-size="11" fill="#444">• Python grudge-cli</text>
+    <text x="16" y="150" font-family="JetBrains Mono, monospace" font-size="11" fill="#444">• PackBits + CRC32</text>
+  </g>
+</svg>

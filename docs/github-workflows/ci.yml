@@ -1,0 +1,76 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  firmware-native-tests:
+    name: Firmware C++17 Core Tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compile and run native C++17 unit tests
+        run: |
+          g++ -std=c++17 -Wall -Wextra -Werror \
+            -Ifirmware/lib/grudge_core \
+            firmware/lib/grudge_core/rule_engine.cpp \
+            firmware/lib/grudge_core/servo_choreo.cpp \
+            firmware/lib/grudge_core/bitmap_codec.cpp \
+            firmware/lib/grudge_core/protocol.cpp \
+            firmware/test/test_grudge_core/test_main.cpp \
+            -o test_grudge_core
+          ./test_grudge_core
+
+  firmware-esp32s3-build:
+    name: PlatformIO ESP32-S3 Firmware Build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cache/pip
+            ~/.platformio/.cache
+          key: ${{ runner.os }}-pio-${{ hashFiles('firmware/platformio.ini') }}
+      - name: Install PlatformIO and build both environments
+        working-directory: firmware
+        run: |
+          pip install -U platformio
+          pio run -e esp32s3_radar -e esp32s3_pir_battery
+
+  studio-test-and-build:
+    name: WebSerial Studio Test & Build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: npm
+          cache-dependency-path: studio/package-lock.json
+      - name: Test & build studio
+        working-directory: studio
+        run: |
+          npm ci
+          npm run test
+          npm run build
+
+  python-cli-tests:
+    name: Python CLI Pytest
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install CLI and run pytest
+        working-directory: tools/cli
+        run: |
+          pip install -e . pytest
+          pytest tests -v

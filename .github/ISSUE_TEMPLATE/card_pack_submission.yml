@@ -1,0 +1,26 @@
+name: Card Pack Submission (投稿牌面语录包)
+description: Share a funny new GrudgeSign card & rule pack with the community!
+title: "[Card Pack]: "
+labels: ["card-pack", "community"]
+body:
+  - type: input
+    id: pack_name
+    attributes:
+      label: Pack Name / 套餐名称
+      placeholder: "e.g. Lab PhD Survival / 研究生实验室保命套餐"
+    validations:
+      required: true
+  - type: textarea
+    id: pack_summary
+    attributes:
+      label: Persona Summary / 适用场景简介
+      placeholder: "Describe the 4 states (Pettable / Busy / DND / Dead) and escalation humor."
+    validations:
+      required: true
+  - type: textarea
+    id: pack_json
+    attributes:
+      label: Exported Pack JSON (from WebSerial Studio -> Export)
+      render: json
+    validations:
+      required: true

@@ -1,0 +1,27 @@
+# Build & Dependencies
+.pio/
+.pio_cache/
+node_modules/
+studio/dist/
+studio/.vite/
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+.venv/
+venv/
+dist/
+build/
+
+# CAD Viewer hidden sidecar topology/GLB/status artifacts (keep .py, .step, .stl tracked)
+hardware/cad/.*
+hardware/cad/stl/.*
+
+# OS & Editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.log
+*.tmp

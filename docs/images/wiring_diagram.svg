@@ -1,0 +1,113 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 660" width="1100" height="660">
+  <rect width="1100" height="660" fill="#F8F6F0"/>
+  <rect x="20" y="20" width="1060" height="620" rx="14" fill="#FFFFFF" stroke="#D6D3CD" stroke-width="1.5"/>
+
+  <text x="46" y="60" font-family="Inter, Noto Sans SC, sans-serif" font-size="22" font-weight="800" fill="#171717">GrudgeSign Hardware Wiring Schematic · ESP32-S3-DevKitC-1</text>
+  <text x="46" y="84" font-family="JetBrains Mono, monospace" font-size="12" fill="#666666">Safe Pinout (Avoids GPIO0, 3, 19/20 USB, 26-37 Flash/PSRAM, 45/46 Strap) · Brownout-Protected 5V Servo Bus</text>
+
+  <!-- Center MCU Block -->
+  <rect x="395" y="130" width="310" height="440" rx="14" fill="#1C1C1C" stroke="#111111" stroke-width="2"/>
+  <text x="550" y="164" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="16" font-weight="800" fill="#F4F1EA">ESP32-S3-DevKitC-1</text>
+  <text x="550" y="184" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" fill="#FF7A59">Native USB-C CDC (GPIO19/20)</text>
+
+  <!-- Left Pins on MCU -->
+  <g font-family="JetBrains Mono, monospace" font-size="11" fill="#E5E5E5">
+    <rect x="395" y="210" width="110" height="22" fill="#2A2A2A"/><text x="405" y="225">3V3 / GND</text>
+    <rect x="395" y="242" width="110" height="22" fill="#2A2A2A"/><text x="405" y="257">GPIO11 (MOSI)</text>
+    <rect x="395" y="274" width="110" height="22" fill="#2A2A2A"/><text x="405" y="289">GPIO12 (SCK)</text>
+    <rect x="395" y="306" width="110" height="22" fill="#2A2A2A"/><text x="405" y="321">GPIO10 (CS)</text>
+    <rect x="395" y="338" width="110" height="22" fill="#2A2A2A"/><text x="405" y="353">GPIO9  (DC)</text>
+    <rect x="395" y="370" width="110" height="22" fill="#2A2A2A"/><text x="405" y="385">GPIO8  (RST)</text>
+    <rect x="395" y="402" width="110" height="22" fill="#2A2A2A"/><text x="405" y="417">GPIO7  (BUSY)</text>
+    <rect x="395" y="458" width="110" height="22" fill="#2A2A2A"/><text x="405" y="473">5V VBUS</text>
+    <rect x="395" y="490" width="110" height="22" fill="#2A2A2A"/><text x="405" y="505">GPIO15 (PWM)</text>
+    <rect x="395" y="522" width="110" height="22" fill="#2A2A2A"/><text x="405" y="537">GPIO14 (PWR_EN)</text>
+  </g>
+
+  <!-- Right Pins on MCU -->
+  <g font-family="JetBrains Mono, monospace" font-size="11" fill="#E5E5E5" text-anchor="end">
+    <rect x="595" y="210" width="110" height="22" fill="#2A2A2A"/><text x="695" y="225">5V / GND</text>
+    <rect x="595" y="242" width="110" height="22" fill="#2A2A2A"/><text x="695" y="257">GPIO18 (U1_RX)</text>
+    <rect x="595" y="274" width="110" height="22" fill="#2A2A2A"/><text x="695" y="289">GPIO17 (U1_TX)</text>
+    <rect x="595" y="306" width="110" height="22" fill="#2A2A2A"/><text x="695" y="321">GPIO16 (OUT)</text>
+    <rect x="595" y="360" width="110" height="22" fill="#2A2A2A"/><text x="695" y="375">GPIO5 (BTN1)</text>
+    <rect x="595" y="392" width="110" height="22" fill="#2A2A2A"/><text x="695" y="407">GPIO6 (BTN2)</text>
+    <rect x="595" y="446" width="110" height="22" fill="#2A2A2A"/><text x="695" y="461">GPIO13 (BUZZ)</text>
+    <rect x="595" y="500" width="110" height="22" fill="#263238"/><text x="695" y="515">GPIO4 (PIR OPT)</text>
+  </g>
+
+  <!-- Top Left: 2.9" E-Ink Module -->
+  <rect x="48" y="140" width="230" height="295" rx="10" fill="#F4F1EA" stroke="#171717" stroke-width="2"/>
+  <text x="163" y="168" text-anchor="middle" font-family="Inter, sans-serif" font-size="14" font-weight="800" fill="#171717">Waveshare 2.9" E-Ink V2</text>
+  <text x="163" y="186" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" fill="#555555">296×128 SPI (3.3V Logic)</text>
+  <g font-family="JetBrains Mono, monospace" font-size="11" fill="#171717" text-anchor="end">
+    <text x="262" y="225">VCC / GND</text>
+    <text x="262" y="257">DIN (MOSI)</text>
+    <text x="262" y="289">CLK (SCK)</text>
+    <text x="262" y="321">CS</text>
+    <text x="262" y="353">DC</text>
+    <text x="262" y="385">RST</text>
+    <text x="262" y="417">BUSY</text>
+  </g>
+  <!-- E-Ink Wires -->
+  <g stroke="#2563EB" stroke-width="2.2" fill="none">
+    <line x1="278" y1="221" x2="395" y2="221" stroke="#DC2626"/>
+    <line x1="278" y1="253" x2="395" y2="253"/>
+    <line x1="278" y1="285" x2="395" y2="285"/>
+    <line x1="278" y1="317" x2="395" y2="317"/>
+    <line x1="278" y1="349" x2="395" y2="349"/>
+    <line x1="278" y1="381" x2="395" y2="381"/>
+    <line x1="278" y1="413" x2="395" y2="413"/>
+  </g>
+
+  <!-- Bottom Left: MG90S Servo + Decoupling Cap + MOSFET -->
+  <rect x="48" y="454" width="230" height="150" rx="10" fill="#FFF7ED" stroke="#EA580C" stroke-width="2"/>
+  <text x="163" y="480" text-anchor="middle" font-family="Inter, sans-serif" font-size="14" font-weight="800" fill="#9A3412">MG90S Servo + MOSFET</text>
+  <text x="163" y="498" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" fill="#9A3412">1000µF + 0.1µF across 5V-GND</text>
+  <g font-family="JetBrains Mono, monospace" font-size="11" fill="#171717" text-anchor="end">
+    <text x="262" y="528">5V + 1000µF</text>
+    <text x="262" y="554">SIG (50Hz PWM)</text>
+    <text x="262" y="582">AO3400 Gate</text>
+  </g>
+  <line x1="278" y1="469" x2="395" y2="469" stroke="#DC2626" stroke-width="2.5"/>
+  <line x1="278" y1="524" x2="340" y2="524" stroke="#DC2626" stroke-width="2.5"/>
+  <line x1="340" y1="524" x2="340" y2="469" stroke="#DC2626" stroke-width="2.5"/>
+  <line x1="278" y1="550" x2="360" y2="550" stroke="#F59E0B" stroke-width="2.2"/>
+  <line x1="360" y1="550" x2="360" y2="501" stroke="#F59E0B" stroke-width="2.2"/>
+  <line x1="360" y1="501" x2="395" y2="501" stroke="#F59E0B" stroke-width="2.2"/>
+  <line x1="278" y1="578" x2="375" y2="578" stroke="#16A34A" stroke-width="2.2"/>
+  <line x1="375" y1="578" x2="375" y2="533" stroke="#16A34A" stroke-width="2.2"/>
+  <line x1="375" y1="533" x2="395" y2="533" stroke="#16A34A" stroke-width="2.2"/>
+
+  <!-- Top Right: HLK-LD2410C Radar -->
+  <rect x="815" y="140" width="235" height="196" rx="10" fill="#FEF2F2" stroke="#DC2626" stroke-width="2"/>
+  <text x="932" y="168" text-anchor="middle" font-family="Inter, sans-serif" font-size="14" font-weight="800" fill="#991B1B">HLK-LD2410C 24GHz Radar</text>
+  <text x="932" y="186" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" fill="#991B1B">256000 baud · Behind 1.4mm Chin</text>
+  <g font-family="JetBrains Mono, monospace" font-size="11" fill="#171717">
+    <text x="830" y="225">VCC (5V) / GND</text>
+    <text x="830" y="257">TX  -&gt; RX18</text>
+    <text x="830" y="289">RX  &lt;- TX17</text>
+    <text x="830" y="321">OUT -&gt; IO16</text>
+  </g>
+  <line x1="705" y1="221" x2="815" y2="221" stroke="#DC2626" stroke-width="2.4"/>
+  <line x1="705" y1="253" x2="815" y2="253" stroke="#059669" stroke-width="2.2"/>
+  <line x1="705" y1="285" x2="815" y2="285" stroke="#0284C7" stroke-width="2.2"/>
+  <line x1="705" y1="317" x2="815" y2="317" stroke="#7C3AED" stroke-width="2.2"/>
+
+  <!-- Middle Right: Tactile Buttons -->
+  <rect x="815" y="348" width="235" height="84" rx="10" fill="#F4F4F5" stroke="#52525B" stroke-width="1.8"/>
+  <text x="932" y="370" text-anchor="middle" font-family="Inter, sans-serif" font-size="13" font-weight="700" fill="#18181B">2× Tactile Switches (to GND)</text>
+  <text x="830" y="392" font-family="JetBrains Mono, monospace" font-size="11" fill="#18181B">SW1 (State)  &lt;- IO5</text>
+  <text x="830" y="416" font-family="JetBrains Mono, monospace" font-size="11" fill="#18181B">SW2 (Forgive)&lt;- IO6</text>
+  <line x1="705" y1="371" x2="815" y2="371" stroke="#52525B" stroke-width="2"/>
+  <line x1="705" y1="403" x2="815" y2="403" stroke="#52525B" stroke-width="2"/>
+
+  <!-- Bottom Right: Buzzer + Optional PIR -->
+  <rect x="815" y="444" width="235" height="160" rx="10" fill="#F0FDF4" stroke="#16A34A" stroke-width="1.8"/>
+  <text x="932" y="468" text-anchor="middle" font-family="Inter, sans-serif" font-size="13" font-weight="700" fill="#166534">Passive Buzzer &amp; Optional PIR</text>
+  <text x="830" y="494" font-family="JetBrains Mono, monospace" font-size="11" fill="#18181B">Piezo+ &lt;- IO13 (LEDC)</text>
+  <text x="830" y="518" font-family="JetBrains Mono, monospace" font-size="11" fill="#18181B">Piezo- &lt;- GND</text>
+  <text x="830" y="556" font-family="JetBrains Mono, monospace" font-size="11" fill="#475569">[Battery Mod] AM312 -&gt; IO4</text>
+  <line x1="705" y1="457" x2="815" y2="457" stroke="#16A34A" stroke-width="2.2"/>
+  <line x1="705" y1="511" x2="815" y2="511" stroke="#64748B" stroke-dasharray="5,4" stroke-width="2"/>
+</svg>
