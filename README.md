@@ -32,15 +32,21 @@ Put it on your **office desk** or hang it on your **dorm / studio door**.
 
 ---
 
-## Hardware & 3D-Printable CAD Renders
+## SolidWorks 2022 Realistic Assembly & CAD Renders
 
-| Isometric Assembly (180° Deployed) | Front Elevation (Unobstructed Radar Chin) | Opposite Rear View (Universal Dovetail) |
+Modeled part-by-part in **SolidWorks 2022** with datasheet-accurate multi-body electronics (`ESP32-S3-DevKitC-1`, `HLK-LD2410C`, `MG90S` metal-gear servo + horn, `Waveshare 2.9" E-Ink V2`, tactile switches, `12 mm` buzzer, `1000 µF` capacitor, `AO3400` MOSFET, `M2`/`M2.5`/`M3` fasteners) and verified with **0 interferences** across `Open_180`, `Closed_0`, and `Door_Mount` assemblies via SolidWorks `InterferenceDetectionManager`.
+
+| 180° Deployed Assembly (Isometric) | 0° Closed Ambush Pose | Internal Exploded View |
 | :---: | :---: | :---: |
-| ![Isometric CAD Render](docs/images/cad_assembly_iso.png) | ![Front CAD Render](docs/images/cad_assembly_front.png) | ![Opposite CAD Render](docs/images/cad_assembly_opposite.png) |
+| ![SolidWorks 180° Open Assembly](docs/images/sw_01_open_iso.png) | ![SolidWorks 0° Closed Assembly](docs/images/sw_02_closed_iso.png) | ![SolidWorks Internal Exploded View](docs/images/sw_03_internal_exploded.png) |
 
-- **Unobstructed 24 GHz RF Chin**: The `HLK-LD2410C` radar sits inside the lower front chin (`Z = 2..20 mm`) behind a `1.4 mm` PLA window—completely clear of the E-Ink PCB's copper ground plane.
-- **Universal Dovetail Mount**: Slide onto the included `desk_stand` for desk use or swap in seconds to `door_hook_mount` (3M VHB + keyhole slots + lanyard eyelet) for doors.
-- **5 Watertight STL/STEP Parts**: Ready for any 200×200 mm FDM printer (`0.2 mm` layer, ~110 g PLA+, minimal supports).
+| Section Cutaway (`X = 0` Radar Chin & Bay) | Rear Door-Hook Dovetail Assembly |
+| :---: | :---: |
+| ![SolidWorks Section Cutaway](docs/images/sw_04_section_cutaway.png) | ![SolidWorks Door Mount Rear View](docs/images/sw_05_door_mount_rear.png) |
+
+- **Unobstructed 24 GHz RF Chin**: `HLK-LD2410C` sits inside the lower front chin (`Z = 2..20 mm`) behind a `1.4 mm` PLA window—completely clear of the E-Ink PCB's copper ground plane.
+- **Universal Dovetail Mount**: Slide onto `04_Desk_Stand` (`12°` desk stand) or swap in seconds to `05_Door_Hook_Mount` (3M VHB + keyhole slots + lanyard eyelet) for doors.
+- **Full Native SolidWorks + Neutral Exports (`hardware/solidworks/`)**: Includes 18 `.SLDPRT` parts, 4 `.SLDASM` assemblies, AP214 `.STEP` ([GrudgeSign_Full_Assembly.step](hardware/solidworks/exports/GrudgeSign_Full_Assembly.step)), 5 watertight `.STL` files (`200×200 mm` FDM bed ready, `0.2 mm` layer), and reproducible COM automation scripts.
 
 ---
 
@@ -109,6 +115,7 @@ grudge-sign/
 ├── studio/             # Vite + React + TS WebSerial Studio & 3D Virtual Flip Simulator
 ├── tools/cli/          # Python grudge-cli companion & Pillow 296x128 renderer
 ├── hardware/
+│   ├── solidworks/     # SolidWorks 2022 multi-body .SLDPRT/.SLDASM, AP214 .STEP, STLs & COM scripts
 │   ├── cad/            # Parametric build123d CAD sources, validated STEP & watertight STLs
 │   └── wiring/         # Diagram generator script
 └── docs/               # Protocol spec, BOM & wiring, battery mod, architecture & assets

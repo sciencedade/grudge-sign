@@ -32,14 +32,21 @@
 
 ---
 
-## 3D 打印结构展示（STEP + 水密 STL 开源）
+## SolidWorks 2022 实尺拟真建模与装配展示
 
-| 180° 翻起展示（等轴测） | 正视图（底部独立雷达穿墙窗口） | 背视图（通用燕尾快拆底座） |
+全套结构与电子元件均按照器件真实规格在 **SolidWorks 2022** 中进行多实体拟真建模（含 `ESP32-S3-DevKitC-1`、`HLK-LD2410C` 雷达、`MG90S` 金属齿舵机与摆臂、`微雪 2.9 寸 V2 墨水屏`、轻触开关、`12 mm` 蜂鸣器、`1000 µF` 电容、`AO3400` MOSFET 模块及 `M2/M2.5/M3` 紧固件），并通过 SolidWorks `InterferenceDetectionManager` 完成 `Open_180`、`Closed_0`、`Door_Mount` 全部三种工况 **0 干涉**验证。
+
+| 180° 翻起装配（等轴测） | 0° 合盖伏击姿态 | 内部爆炸视图（分体结构与器件布局） |
 | :---: | :---: | :---: |
-| ![等轴测装配图](docs/images/cad_assembly_iso.png) | ![正视装配图](docs/images/cad_assembly_front.png) | ![背面装配图](docs/images/cad_assembly_opposite.png) |
+| ![SolidWorks 180° 翻起视图](docs/images/sw_01_open_iso.png) | ![SolidWorks 0° 合盖视图](docs/images/sw_02_closed_iso.png) | ![SolidWorks 内部爆炸视图](docs/images/sw_03_internal_exploded.png) |
+
+| `X = 0` 剖面视图（雷达下巴与内腔） | 挂门燕尾快拆背板装配图 |
+| :---: | :---: |
+| ![SolidWorks 剖面视图](docs/images/sw_04_section_cutaway.png) | ![SolidWorks 挂门背面视图](docs/images/sw_05_door_mount_rear.png) |
 
 - **雷达不被墨水屏屏蔽**：`HLK-LD2410C` 隐藏在机身下方独立“下巴”内的 `1.4 mm` 轻薄透波窗后，彻底避开墨水屏背板铜皮对 24GHz 微波的衰减。
-- **桌面 / 挂门通用燕尾导轨**：后盖集成标准 45° 燕尾槽，`desk_stand`（防倾倒 12° 桌面底座）与 `door_hook_mount`（背胶 + 挂孔 + 挂绳孔）三秒免工具互换。
+- **桌面 / 挂门通用燕尾导轨**：后盖集成标准 45° 燕尾槽，`04_Desk_Stand`（防倾倒 12° 桌面底座）与 `05_Door_Hook_Mount`（背胶 + 挂孔 + 挂绳孔）三秒免工具互换。
+- **完整 SolidWorks 工程与制造文件（`hardware/solidworks/`）**：提供 18 个 `.SLDPRT` 零件、4 个 `.SLDASM` 装配体、AP214 `.STEP`（[GrudgeSign_Full_Assembly.step](hardware/solidworks/exports/GrudgeSign_Full_Assembly.step)）、5 个水密 `.STL` 可打印文件及全自动 COM 建模脚本。
 
 ---
 

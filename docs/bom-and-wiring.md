@@ -55,13 +55,21 @@
 
 ## 3. 3D Printing Parameters (FDM / 0.4 mm Nozzle)
 
-| Part File (`hardware/cad/stl/`) | Orientation | Layer Height | Perimeters | Infill | Supports |
-|---------------------------------|-------------|--------------|------------|--------|----------|
-| `base_housing.stl` | Front face (`Y=28`) down on bed | 0.20 mm | 4 walls | 20% Gyroid | Minimal (tree supports for servo bore only) |
-| `rear_cover.stl` | Flat plate down (`Y=0` on bed) | 0.20 mm | 4 walls | 25% | None |
-| `flip_plaque.stl` | Matte backplate (`Y=+13`) down | 0.16 mm | 4 walls | 20% | None |
-| `desk_stand.stl` | Wide foot (`Z=0`) flat on bed | 0.20 mm | 4 walls | 25% | None |
-| `door_hook_mount.stl` | Flat rear back on bed | 0.20 mm | 4 walls | 30% | None |
+SolidWorks 2022 watertight STLs live in `hardware/solidworks/exports/stl/` (`01_Base_Housing.STL` .. `05_Door_Hook_Mount.STL`), alongside the zero-interference AP214 assembly `hardware/solidworks/exports/GrudgeSign_Full_Assembly.step` and parametric `build123d` STLs in `hardware/cad/stl/`.
+
+| Part File (`hardware/solidworks/exports/stl/`) | Orientation | Layer Height | Perimeters | Infill | Supports |
+|----------------------------------------------|-------------|--------------|------------|--------|----------|
+| `01_Base_Housing.STL` (`base_housing.stl`) | Front face (`Z=30`) down on bed | 0.20 mm | 4 walls | 20% Gyroid | Minimal (tree supports for servo bore only) |
+| `02_Rear_Cover.STL` (`rear_cover.stl`) | Flat inner face (`Z=0`) on bed | 0.20 mm | 4 walls | 25% | None |
+| `03_Flip_Plaque.STL` (`flip_plaque.stl`) | Matte backplate (`Z=+17.9`) down | 0.16 mm | 4 walls | 20% | None |
+| `04_Desk_Stand.STL` (`desk_stand.stl`) | Wide foot (`Y=0`) flat on bed | 0.20 mm | 4 walls | 25% | None |
+| `05_Door_Hook_Mount.STL` (`door_hook_mount.stl`) | Flat rear back on bed | 0.20 mm | 4 walls | 30% | None |
+
+### SolidWorks 2022 Internal Assembly & Section Reference
+
+| Internal Exploded View | `X = 0` Section Cutaway |
+| :---: | :---: |
+| ![SolidWorks Internal Exploded View](images/sw_03_internal_exploded.png) | ![SolidWorks Section Cutaway](images/sw_04_section_cutaway.png) |
 
 ---
 

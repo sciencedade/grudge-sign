@@ -18,9 +18,10 @@ build/
 hardware/cad/.*
 hardware/cad/stl/.*
 
-# OS & Editor
+# OS & Editor & SolidWorks Lock Files
 .DS_Store
 Thumbs.db
+~$*.SLD*
 .vscode/
 .idea/
 *.log
